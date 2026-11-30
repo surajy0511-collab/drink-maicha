@@ -431,7 +431,7 @@ function MatchaRecommendationPage() {
                       <strong>{answer.label}</strong>
                       <small>{answer.note}</small>
                     </span>
-                    <span className="quiz-option-mark" aria-hidden="true">↗</span>
+                    <span className="quiz-option-mark" aria-hidden="true"></span>
                   </button>
                 ))}
               </div>
@@ -449,7 +449,7 @@ function MatchaRecommendationPage() {
               <p className="quiz-result-note">{result.note}</p>
               <p>Picked from the drinks and flavour notes already on our menu — made to match the answers you chose.</p>
               <div className="quiz-result-actions">
-                <a className="quiz-next" href={`${siteUrls.game}?blend=${encodeURIComponent(result.value)}`}>WHISK THIS BLEND <span aria-hidden="true">↗</span></a>
+                <a className="quiz-next" href={`${siteUrls.game}?blend=${encodeURIComponent(result.value)}`}>WHISK THIS BLEND <span aria-hidden="true"></span></a>
                 <button className="quiz-back" type="button" onClick={startAgain}>TRY AGAIN</button>
               </div>
             </div>
@@ -570,7 +570,7 @@ function OrderOnline() {
   target="_blank"
   rel="noopener noreferrer"
 >
-  Order on {platform} ↗
+  Order on {platform} 
 </a>
           </div>
         ))}
@@ -580,18 +580,145 @@ function OrderOnline() {
 }
 
 function CustomerReviews() {
+  const reviews = [
+    {
+      name: "Sheetal KN",
+      text: "One of the most authentic matcha places in Bangalore. Absolutely love the calm ambience and amazing staff too."
+    },
+    {
+      name: "Anna Pinto",
+      text: "The absolute best matcha you'll ever have in Bangalore. Signature Matcha (10/10), Guiltea Pleasure (9/10), Coast Is Clear (9.5/10)."
+    },
+    {
+      name: "Yogeatha",
+      text: "One of the best matcha places in Bengaluru. Tons of options to customise and a very helpful barista. The place has a cozy ambience."
+    },
+    {
+      name: "Thaniya R",
+      text: "Beautiful and cozy cafe with very authentic matcha. The vibes are immaculate and the service is top tier."
+    },
+    {
+      name: "Kota Vignesh Sharma",
+      text: "Loved the strawberry matcha and Guiltea Please with the salted praline! The ceremonial matcha is 11/10."
+    },
+    {
+      name: "Shantanu Goenka",
+      text: "It reminds me of the matcha cafes in Japan, both in the quality of the drinks and the attention to detail in the ambience."
+    },
+    {
+      name: "Soumyajeet Guha",
+      text: "Probably the best matcha place near MG Road area, great taste with lactose-free options available."
+    },
+    {
+      name: "Kartik S",
+      text: "Excellent matcha, and I appreciated being able to choose the sweetness level!"
+    },
+    {
+      name: "Srikar Teratipally",
+      text: "The Earl Grey matcha was fantastic. So great to see something unique instead of the same old matcha options."
+    },
+    {
+      name: "Ruzaina",
+      text: "A lovely spot for matcha lovers, with a beautifully curated ambience and a calm, inviting atmosphere."
+    }
+  ];
+const moveReview = (direction) => {
+  const track = document.querySelector(".reviews-track");
+  if (!track) return;
+
+  const cards = Array.from(track.querySelectorAll(".review-card"));
+  if (!cards.length) return;
+
+  const trackRect = track.getBoundingClientRect();
+  const trackCenter = trackRect.left + track.clientWidth / 2;
+
+  let currentIndex = 0;
+  let closestDistance = Infinity;
+
+  cards.forEach((card, index) => {
+    const rect = card.getBoundingClientRect();
+    const distance = Math.abs(
+      rect.left + rect.width / 2 - trackCenter
+    );
+
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      currentIndex = index;
+    }
+  });
+
+  const targetIndex = Math.max(
+    0,
+    Math.min(cards.length - 1, currentIndex + direction)
+  );
+
+  const target = cards[targetIndex];
+
+  const left =
+    target.getBoundingClientRect().left -
+    trackRect.left +
+    track.scrollLeft -
+    (track.clientWidth - target.offsetWidth) / 2;
+
+  track.scrollTo({
+    left,
+    behavior: "smooth"
+  });
+};
+
+
   return (
     <section className="customer-reviews" aria-labelledby="customer-reviews-title">
       <p className="kicker">A LITTLE LOVE FROM OUR COMMUNITY</p>
-      <h2 id="customer-reviews-title">GOOD CUPS.<br /><em>KIND WORDS.</em></h2>
-      <div className="review-placeholder">
-        <span aria-hidden="true">“</span>
-        <p>Approved customer reviews will appear here.</p>
-        <small>REVIEW COPY NEEDED</small>
+      <h2 id="customer-reviews-title">
+        GOOD CUPS.<br />
+        <em>KIND WORDS.</em>
+      </h2>
+
+      <div className="reviews-heading">
+  <p>A few words from the people who've stopped by.</p>
+
+  <div className="reviews-controls">
+    <button
+      className="review-arrow"
+      aria-label="Previous reviews"
+     onClick={() => moveReview(-1)}
+    >
+      ←
+    </button>
+
+    <button
+      className="review-arrow"
+      aria-label="Next reviews"
+      onClick={() => moveReview(1)}
+    >
+      →
+    </button>
+  </div>
+</div>
+
+      <div className="reviews-track">
+        {reviews.map((review, index) => (
+          <article className="review-card" key={review.name}>
+            <span className="review-number">
+              0{index + 1} / CUSTOMER REVIEW
+            </span>
+
+            <div className="review-stars" aria-label="Google review">
+              ★★★★★
+            </div>
+
+            <p className="review-text">"{review.text}"</p>
+
+            <div className="review-author">
+              <span>{review.name}</span>
+              <small>GOOGLE REVIEW</small>
+            </div>
+          </article>
+        ))}
       </div>
-      <p className="review-note">We’re saving a seat for your words.</p>
     </section>
-  )
+  );
 }
 
 function AboutStorySection() {
@@ -744,6 +871,91 @@ function SpaceSection() {
   )
 }
 
+function WorkshopExperiencesSection() {
+  const whatsappUrl =
+    "https://wa.me/918884156365?text=Hi%20Drink%20Maicha!%20I%20am%20interested%20in%20your%20workshops.%20Please%20share%20the%20booking%20details.";
+
+  const workshops = [
+    {
+      number: "01",
+      name: "THE MATCHA DISCOVERY BAR",
+      duration: "10 MINUTES",
+      price: "₹800",
+      image: drinkImages.workshop1,
+      description:
+        "A welcoming introduction to matcha. Discover the whisking ritual, see it prepared fresh and enjoy a drink."
+    },
+    {
+      number: "02",
+      name: "THE MATCHA LAB",
+      duration: "45 MINUTES",
+      price: "₹1,350",
+      image: drinkImages.workshop2,
+      description:
+        "Get hands-on with matcha preparation, explore flavour combinations and learn how to make your own cup."
+    },
+    {
+      number: "03",
+      name: "THE MATCHA MASTERCLASS",
+      duration: "60–90 MINUTES",
+      price: "₹1,900",
+      image: drinkImages.workshop3,
+      description:
+        "Explore matcha origins, grades, tasting and preparation techniques in a deeper guided experience."
+    }
+  ];
+
+  return (
+    <section className="workshop-experiences" id="workshop-experiences">
+      <div className="workshop-experiences-heading">
+        <p className="kicker">A LITTLE MORE THAN JUST A CUP</p>
+        <h2>LEARN IT.<br /><em>WHISK IT.</em></h2>
+        <p>Come curious. Leave with a little more matcha knowledge and a good experience to remember.</p>
+      </div>
+
+      <div className="workshop-experience-grid">
+        {workshops.map((workshop) => (
+          <article className="workshop-experience-card" key={workshop.number}>
+            <div className="workshop-experience-image">
+              <img src={workshop.image} alt={workshop.name} />
+              <span>{workshop.number} / 03</span>
+            </div>
+
+            <div className="workshop-experience-content">
+              <p className="workshop-experience-duration">{workshop.duration}</p>
+              <h3>{workshop.name}</h3>
+              <p className="workshop-experience-description">
+                {workshop.description}
+              </p>
+              <div className="workshop-experience-price">
+                <span>PRICE / PERSON</span>
+                <strong>{workshop.price}</strong>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="workshop-experiences-includes">
+        <p>
+          <strong>YOUR EXPERIENCE INCLUDES</strong>
+          {" "}A facilitator, matcha and milk, selected flavours, one drink per participant, equipment, setup and basic cleanup.
+        </p>
+        <p className="workshop-experiences-note">
+          Additional drinks are ₹300 each. Optional extras can be discussed separately.
+        </p>
+      </div>
+
+      <div className="workshop-experiences-cta">
+        <p>HAVE A DATE IN MIND? LET'S PLAN YOUR MATCHA MOMENT.</p>
+        <a href={whatsappUrl} target="_blank" rel="noreferrer">
+          ENQUIRE ON WHATSAPP 
+        </a>
+      </div>
+    </section>
+  );
+}
+
 function CollaborationSection() {
   return (
     <section className="collaborate" id="collaborate">
@@ -842,7 +1054,7 @@ function EnquirySection() {
           A FEW DETAILS
           <textarea name="message" rows="4" required />
         </label>
-        <button type="submit">OPEN EMAIL TO SEND <span aria-hidden="true">↗</span></button>
+        <button type="submit">OPEN EMAIL TO SEND <span aria-hidden="true"></span></button>
         <p>This opens your email app with the message details. Nothing is submitted to a website.</p>
       </form>
     </section>
@@ -863,7 +1075,7 @@ function SiteFooter() {
           <h2 className="footer-title reveal">TAKE A<br /><em>DETOUR.</em></h2>
           <p className="footer-copy reveal">The best things are rarely on the straight path. Find our little corner, order something unexpected, and let the afternoon take it from there.</p>
           <a className="footer-map-link" href="https://maps.app.goo.gl/TWHgutWCLyoWziK47?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Get directions to drink maicha in Google Maps">
-            <span>GET DIRECTIONS</span><b aria-hidden="true">↗</b>
+            <span>GET DIRECTIONS</span><b aria-hidden="true"></b>
           </a>
         </div>
         <div className="footer-visual">
@@ -910,6 +1122,7 @@ function ExperiencesPage() {
       <ExperienceIntro />
       <SpaceSection />
       <WorkshopFeature />
+      <WorkshopExperiencesSection />
       <CollaborationSection />
       <EnquirySection />
     </>
