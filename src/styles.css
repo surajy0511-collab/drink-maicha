@@ -649,7 +649,7 @@ img { display: block; max-width: 100%; }
   box-shadow:16px 18px 0 rgba(77,36,17,.15);
   transform:rotate(2deg);
 }
-.about-mascot-card img { width:100%; aspect-ratio:1; object-fit:cover; }
+.about-mascot-card img { width:100%; height:auto; aspect-ratio:1; object-fit:contain; }
 .about-mascot-card figcaption {
   margin:13px 4px 0;
   color:var(--cream);
@@ -673,7 +673,7 @@ img { display: block; max-width: 100%; }
   box-shadow:10px 12px 0 rgba(77,36,17,.14);
   transform:rotate(-2deg);
 }
-.mascot-story-guide img { width:100%; aspect-ratio:1; object-fit:cover; }
+.mascot-story-guide img { width:100%; height:auto; aspect-ratio:1; object-fit:contain; }
 .mascot-story-guide p {
   min-height:1.3em;
   margin:11px 2px 0;
@@ -1647,8 +1647,9 @@ img { display: block; max-width: 100%; }
 
   .mascot-story-guide img {
     width: 58px;
+    height: auto;
     aspect-ratio: 1;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .mascot-story-guide p {
@@ -1730,10 +1731,11 @@ img { display: block; max-width: 100%; }
 
   .mascot-story-guide img {
     width: 62px;
+    height: auto;
     aspect-ratio: 1;
     padding: 3px;
     background: var(--blue);
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .mascot-story-guide p {
