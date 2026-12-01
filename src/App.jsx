@@ -15,28 +15,74 @@ const siteUrls = {
 }
 
 const drinkImages = {
-  matcha: assetUrl('page-03-02.png'),
-  tea: assetUrl('page-03-03.png'),
-  coffee: assetUrl('page-03-04.png'),
+  matcha: 'page-03-02',
+  tea: 'page-03-03',
+  coffee: 'page-03-04',
   logo: assetUrl('drink-maicha-logo.svg'),
-  mascot: assetUrl('mascot.png'),
-  cafeWindow: assetUrl('page-02-01.jpeg'),
-  interior1: assetUrl('page-04-01.jpeg'),
-  interior2: assetUrl('page-06-01.jpeg'),
-  interior3: assetUrl('page-06-02.png'),
-  interior4: assetUrl('page-06-03.jpeg'),
-  interior5: assetUrl('page-06-04.png'),
-  interior6: assetUrl('page-06-05.jpeg'),
-  interior7: assetUrl('page-06-06.png'),
-  interior8: assetUrl('page-06-07.png'),
-  origin: assetUrl('page-05-06.jpeg'),
-  handMatcha: assetUrl('page-05-05.jpeg'),
-  teaLeaves: assetUrl('page-06-03.jpeg'),
-  workshop1: assetUrl('page-07-05.jpeg'),
-  workshop2: assetUrl('page-07-02.png'),
-  workshop3: assetUrl('page-07-04.png'),
-  workshopEvent: assetUrl('page-07-03.jpeg'),
-  collab: assetUrl('page-07-02.png'),
+  mascot: 'mascot',
+  cafeWindow: 'page-02-01',
+  interior1: 'page-04-01',
+  interior2: 'page-06-01',
+  interior3: 'page-06-02',
+  interior4: 'page-06-03',
+  interior5: 'page-06-04',
+  interior6: 'page-06-05',
+  interior7: 'page-06-06',
+  interior8: 'page-06-07',
+  origin: 'page-05-06',
+  handMatcha: 'page-05-05',
+  teaLeaves: 'page-06-03',
+  workshop1: 'page-07-05',
+  workshop2: 'page-07-02',
+  workshop3: 'page-07-04',
+  workshopEvent: 'page-07-03',
+  collab: 'page-07-02',
+}
+
+const imageDimensions = {
+  'page-02-01': [1286, 1714],
+  'page-03-02': [849, 909],
+  'page-03-03': [589, 668],
+  'page-03-04': [849, 909],
+  'page-04-01': [1286, 1714],
+  'page-05-05': [857, 1143],
+  'page-05-06': [857, 1143],
+  'page-06-01': [652, 869],
+  'page-06-02': [652, 869],
+  'page-06-03': [543, 724],
+  'page-06-04': [759, 746],
+  'page-06-05': [1286, 1714],
+  'page-06-06': [543, 724],
+  'page-06-07': [652, 869],
+  'page-07-02': [472, 602],
+  'page-07-03': [472, 556],
+  'page-07-04': [543, 724],
+  'page-07-05': [1286, 1714],
+  mascot: [768, 768],
+}
+const imageWidths = [320, 480, 640, 800, 960, 1280]
+
+function ResponsiveImage({ image, alt, sizes = '100vw', loading = 'lazy', fetchPriority, ...props }) {
+  const [width, height] = imageDimensions[image]
+  const widths = [...imageWidths.filter((candidate) => candidate < width), width]
+  const srcSet = widths
+    .map((candidate) => `${assetUrl(`${image}-${candidate}.webp`)} ${candidate}w`)
+    .join(', ')
+
+  return (
+    <img
+      src={assetUrl(`${image}-${width}.webp`)}
+      srcSet={srcSet}
+      sizes={sizes}
+      width={width}
+      height={height}
+      alt={alt}
+      loading={loading}
+      decoding="async"
+      fetchPriority={fetchPriority}
+      {...props}
+    />
+  )
 }
 
 const matchaBlends = [
@@ -463,15 +509,15 @@ function MatchaRecommendationPage() {
 
 function GalleryPage() {
   const moments = [
-    { src: drinkImages.interior1, alt: 'The entrance to the drink maicha café', caption: 'A little place on Castle Street' },
-    { src: drinkImages.interior2, alt: 'The café counter and seating area', caption: 'Room for one more cup' },
-    { src: drinkImages.interior3, alt: 'A warm, sunlit café seating nook', caption: 'Find your corner' },
-    { src: drinkImages.interior4, alt: 'Guests spending time together in the café', caption: 'Good company, no rush' },
-    { src: drinkImages.interior6, alt: 'A guest working at a café table with matcha', caption: 'A pause between plans' },
-    { src: drinkImages.workshop2, alt: 'Fresh matcha being prepared at a workshop', caption: 'The whisking ritual' },
-    { src: drinkImages.workshopEvent, alt: 'Guests sharing a creative café workshop', caption: 'Made together' },
-    { src: drinkImages.workshop3, alt: 'Guests taking part in a hands-on matcha workshop', caption: 'A table full of ideas' },
-    { src: drinkImages.workshop1, alt: 'A matcha experience shared outdoors', caption: 'A little maicha, wherever the day goes' },
+    { image: drinkImages.interior1, alt: 'The entrance to the drink maicha café', caption: 'A little place on Castle Street' },
+    { image: drinkImages.interior2, alt: 'The café counter and seating area', caption: 'Room for one more cup' },
+    { image: drinkImages.interior3, alt: 'A warm, sunlit café seating nook', caption: 'Find your corner' },
+    { image: drinkImages.interior4, alt: 'Guests spending time together in the café', caption: 'Good company, no rush' },
+    { image: drinkImages.interior6, alt: 'A guest working at a café table with matcha', caption: 'A pause between plans' },
+    { image: drinkImages.workshop2, alt: 'Fresh matcha being prepared at a workshop', caption: 'The whisking ritual' },
+    { image: drinkImages.workshopEvent, alt: 'Guests sharing a creative café workshop', caption: 'Made together' },
+    { image: drinkImages.workshop3, alt: 'Guests taking part in a hands-on matcha workshop', caption: 'A table full of ideas' },
+    { image: drinkImages.workshop1, alt: 'A matcha experience shared outdoors', caption: 'A little maicha, wherever the day goes' },
   ]
 
   return (
@@ -483,8 +529,8 @@ function GalleryPage() {
       </header>
       <section className="gallery-grid" aria-label="Drink Maicha café and experiences gallery">
         {moments.map((moment, index) => (
-          <figure className={`gallery-item gallery-item-${index + 1} reveal`} key={moment.src}>
-            <img src={moment.src} alt={moment.alt} loading="lazy" decoding="async" />
+          <figure className={`gallery-item gallery-item-${index + 1} reveal`} key={moment.image}>
+            <ResponsiveImage image={moment.image} alt={moment.alt} sizes="(max-width: 600px) 48vw, (max-width: 1100px) 44vw, 29vw" />
             <figcaption><span>0{index + 1} /</span>{moment.caption}</figcaption>
           </figure>
         ))}
@@ -504,7 +550,15 @@ function HeroSection() {
         <span className="word amp">&amp;</span><span className="word">SPECIALTY</span><span className="word">BEVERAGES</span>
       </h1>
       <p className="hero-note">made for the curious,<br />the spontaneous &amp; anyone<br />craving something different.</p>
-      <img className="hero-cup" src={drinkImages.matcha} alt="Iced matcha beverage" data-parallax />
+      <ResponsiveImage
+        image={drinkImages.matcha}
+        className="hero-cup"
+        alt="Iced matcha beverage"
+        sizes="(max-width: 600px) 270px, (max-width: 1100px) 340px, 450px"
+        loading="eager"
+        fetchPriority="high"
+        data-parallax
+      />
       <a className="scroll-cue" href="#pour"><span>scroll</span><i /></a>
     </section>
   )
@@ -518,7 +572,7 @@ function PourSection() {
       </div>
       <article className="pour-item matcha reveal">
         <div className="pour-item-visual">
-          <img src={drinkImages.matcha} alt="Iced matcha drink" />
+          <ResponsiveImage image={drinkImages.matcha} alt="Iced matcha drink" sizes="(max-width: 600px) 92vw, (max-width: 1100px) 42vw, 32vw" />
         </div>
         <div>
           <p className="pour-number">01 /</p>
@@ -528,7 +582,7 @@ function PourSection() {
       </article>
       <article className="pour-item tea reveal">
         <div className="pour-item-visual">
-          <img src={drinkImages.tea} alt="Specialty tea drink" />
+          <ResponsiveImage image={drinkImages.tea} alt="Specialty tea drink" sizes="(max-width: 600px) 92vw, (max-width: 1100px) 42vw, 32vw" />
         </div>
         <div>
           <p className="pour-number">02 /</p>
@@ -538,7 +592,7 @@ function PourSection() {
       </article>
       <article className="pour-item coffee reveal">
         <div className="pour-item-visual">
-          <img src={drinkImages.coffee} alt="Iced coffee drink" />
+          <ResponsiveImage image={drinkImages.coffee} alt="Iced coffee drink" sizes="(max-width: 600px) 92vw, (max-width: 1100px) 42vw, 32vw" />
         </div>
         <div>
           <p className="pour-number">03 /</p>
@@ -731,7 +785,7 @@ function AboutStorySection() {
         <a className="story-scroll-link" href="#about-beat-pause">SCROLL TO MEET US <span aria-hidden="true">↓</span></a>
       </div>
       <figure className="about-mascot-card">
-        <img src={drinkImages.mascot} alt="The Drink Maicha mascot, with arms outstretched" />
+        <ResponsiveImage image={drinkImages.mascot} alt="The Drink Maicha mascot, with arms outstretched" sizes="(max-width: 760px) 72vw, (max-width: 1100px) 32vw, 30vw" loading="eager" />
         <figcaption>YOUR LITTLE GUIDE TO THE GOOD STUFF</figcaption>
       </figure>
     </header>
@@ -800,7 +854,7 @@ function MascotStory() {
     <section className="mascot-story" id="about-story" ref={storyRef} aria-label="The Drink Maicha story">
       <div className="mascot-story-rail">
         <div className="mascot-story-guide">
-          <img src={drinkImages.mascot} alt="" />
+          <ResponsiveImage image={drinkImages.mascot} alt="" sizes="(max-width: 760px) 96px, 24vw" />
           <p aria-live="polite">{activeBeat.note}</p>
         </div>
         <nav className="mascot-story-nav" aria-label="About story chapters">
@@ -815,7 +869,7 @@ function MascotStory() {
         {aboutStoryBeats.map((beat) => (
           <article className="mascot-story-beat reveal" id={beat.id} key={beat.id}>
             <figure>
-              <img src={beat.image} alt={beat.alt} loading="lazy" decoding="async" />
+              <ResponsiveImage image={beat.image} alt={beat.alt} sizes="(max-width: 760px) 78vw, (max-width: 1100px) 38vw, 32vw" />
               <figcaption>{beat.number} / A LITTLE MAICHA MOMENT</figcaption>
             </figure>
             <div className="mascot-story-copy">
@@ -841,11 +895,11 @@ function OriginSection() {
           <p><strong>Tea</strong><br />We source our tea from India and neighbouring China. Our whole-leaf Assam Earl Grey is made with 100% natural bergamot oil, jasmine green tea from Zhejiang, Anhui and Yunnan provinces in China and Oolong tea from a historic Darjeeling estate in the Himalayan foothills.</p>
         </div>
         <figure className="origin-photo origin-photo-main reveal" data-parallax>
-          <img src={drinkImages.origin} alt="Tea plantation" />
+          <ResponsiveImage image={drinkImages.origin} alt="Tea plantation" sizes="(max-width: 600px) 44vw, (max-width: 1100px) 40vw, 25vw" />
           <figcaption>Where it all starts, the tea slopes</figcaption>
         </figure>
         <figure className="origin-photo origin-photo-hand reveal" data-parallax>
-          <img src={drinkImages.handMatcha} alt="Fresh tea leaves in hand" />
+          <ResponsiveImage image={drinkImages.handMatcha} alt="Fresh tea leaves in hand" sizes="(max-width: 600px) 44vw, (max-width: 1100px) 40vw, 25vw" />
           <figcaption>handpicked &amp; stone-milled at source</figcaption>
         </figure>
       </div>
@@ -858,10 +912,10 @@ function SpaceSection() {
   return (
     <section className="space" id="space">
       <div className="space-collage">
-        <figure className="space-a reveal"><img src={drinkImages.interior1} alt="The café seating area" /></figure>
-        <figure className="space-b reveal"><img src={drinkImages.interior2} alt="The café counter" /></figure>
-        <figure className="space-c reveal"><img src={drinkImages.interior4} alt="A quiet café corner" /></figure>
-        <figure className="space-d reveal"><img src={drinkImages.interior8} alt="The café interior" /></figure>
+        <figure className="space-a reveal"><ResponsiveImage image={drinkImages.interior1} alt="The café seating area" sizes="(max-width: 1100px) 34vw, 19vw" /></figure>
+        <figure className="space-b reveal"><ResponsiveImage image={drinkImages.interior2} alt="The café counter" sizes="(max-width: 1100px) 40vw, 22vw" /></figure>
+        <figure className="space-c reveal"><ResponsiveImage image={drinkImages.interior4} alt="A quiet café corner" sizes="(max-width: 1100px) 36vw, 24vw" /></figure>
+        <figure className="space-d reveal"><ResponsiveImage image={drinkImages.interior8} alt="The café interior" sizes="(max-width: 1100px) 36vw, 24vw" /></figure>
       </div>
       <div className="space-copy reveal">
         <h2>THE SPACE</h2>
@@ -917,7 +971,7 @@ function WorkshopExperiencesSection() {
         {workshops.map((workshop) => (
           <article className="workshop-experience-card" key={workshop.number}>
             <div className="workshop-experience-image">
-              <img src={workshop.image} alt={workshop.name} />
+              <ResponsiveImage image={workshop.image} alt={workshop.name} className={`workshop-card-image workshop-card-image-${workshop.number}`} sizes="(max-width: 600px) 92vw, (max-width: 900px) 44vw, 30vw" />
               <span>{workshop.number} / 03</span>
             </div>
 
@@ -974,9 +1028,9 @@ function CollaborationSection() {
         </article>
       </div>
       <div className="collab-photos">
-        <figure className="collab-photo-a reveal"><img src={drinkImages.workshop1} alt="A drink maicha collaboration workshop" /></figure>
-        <figure className="collab-photo-b reveal"><img src={drinkImages.workshop2} alt="Custom drink branding" /></figure>
-        <figure className="collab-photo-c reveal"><img src={drinkImages.workshop3} alt="Community workshop" /></figure>
+        <figure className="collab-photo-a reveal"><ResponsiveImage image={drinkImages.workshop1} alt="A drink maicha collaboration workshop" sizes="(max-width: 1100px) 32vw, 20vw" /></figure>
+        <figure className="collab-photo-b reveal"><ResponsiveImage image={drinkImages.workshop2} alt="Custom drink branding" sizes="(max-width: 1100px) 32vw, 20vw" /></figure>
+        <figure className="collab-photo-c reveal"><ResponsiveImage image={drinkImages.workshop3} alt="Community workshop" sizes="(max-width: 1100px) 30vw, 18vw" /></figure>
       </div>
     </section>
   )
@@ -1002,7 +1056,7 @@ function WorkshopFeature() {
         <p>Host a tasting, workshop or small community event at our Castle Street café. Tell us about your gathering and we’ll explore what works for you.</p>
       </div>
       <figure className="experience-workshop-photo">
-        <img src={drinkImages.workshopEvent} alt="Guests taking part in a creative workshop around a table" />
+        <ResponsiveImage image={drinkImages.workshopEvent} alt="Guests taking part in a creative workshop around a table" sizes="(max-width: 760px) 92vw, 46vw" />
         <figcaption>WORKSHOPS / CASTLE STREET, BENGALURU</figcaption>
       </figure>
     </section>
@@ -1080,7 +1134,7 @@ function SiteFooter() {
         </div>
         <div className="footer-visual">
           <figure className="footer-photo reveal" data-parallax>
-            <img src={drinkImages.interior2} alt="Inside the drink maicha café" />
+            <ResponsiveImage image={drinkImages.interior2} alt="Inside the drink maicha café" sizes="(max-width: 600px) 86vw, (max-width: 1100px) 44vw, 470px" />
             <figcaption className="footer-photo-note">your afternoon looks good from here</figcaption>
           </figure>
           <span className="footer-sticker" aria-hidden="true">GOOD<br />CUPS<br />AHEAD</span>
@@ -1156,29 +1210,40 @@ function App() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) return
 
-    const ctx = gsap.context(() => {
+    const media = gsap.matchMedia(root.current)
+    media.add({
+      desktop: '(min-width: 1101px)',
+      compact: '(max-width: 1100px)',
+    }, ({ conditions }) => {
+      const { desktop } = conditions
+
       if (root.current.querySelector('.hero-logo')) {
-        gsap.from('.hero-logo', { y: 30, scale: 0.92, opacity: 0, duration: 1.1, ease: 'back.out(1.2)' })
-        gsap.from('.hero-title .word', { y: 80, opacity: 0, stagger: 0.1, duration: 1, delay: 0.25, ease: 'power3.out' })
-        gsap.from('.hero-cup', { y: 130, rotate: 8, opacity: 0, duration: 1.4, delay: 0.35, ease: 'power3.out' })
+        gsap.from('.hero-logo', { y: 24, scale: 0.96, opacity: 0, duration: desktop ? 1 : 0.75, ease: 'power2.out' })
+        gsap.from('.hero-title .word', { y: desktop ? 64 : 32, opacity: 0, stagger: 0.08, duration: desktop ? 0.9 : 0.65, delay: 0.2, ease: 'power2.out' })
+        gsap.from('.hero-cup', { y: desktop ? 100 : 40, rotate: desktop ? 6 : 2, opacity: 0, duration: desktop ? 1.1 : 0.75, delay: 0.25, ease: 'power2.out' })
       }
 
       gsap.utils.toArray('.reveal').forEach((el) => {
         gsap.from(el, {
-          y: 60, opacity: 0, duration: 1,
-          scrollTrigger: { trigger: el, start: 'top 82%', once: true }
+          y: desktop ? 48 : 20,
+          opacity: 0,
+          duration: desktop ? 0.85 : 0.6,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: desktop ? 'top 82%' : 'top 90%', once: true }
         })
       })
 
-      gsap.utils.toArray('[data-parallax]').forEach((el) => {
-        gsap.to(el, {
-          yPercent: -12,
-          ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1 }
+      if (desktop) {
+        gsap.utils.toArray('[data-parallax]').forEach((el) => {
+          gsap.to(el, {
+            yPercent: -10,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1 }
+          })
         })
-      })
-    }, root)
-    return () => ctx.revert()
+      }
+    })
+    return () => media.revert()
   }, [])
 
   const Page = page === 'about'
