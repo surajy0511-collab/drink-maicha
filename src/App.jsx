@@ -222,10 +222,11 @@ function MatchaMixer() {
     }
   })
   const [step, setStep] = useState(0)
-  const totalSteps = 4
+  const totalSteps = 7
   const blend = matchaBlends.find(({ value }) => value === recipe.blend)
   const selectedAddOns = matchaAddOns.filter(({ value }) => recipe.addOns.includes(value))
   const foam = selectedAddOns.find(({ kind }) => kind === 'foam')
+  const hasPoured = step >= 4
   const ready = step === totalSteps
   const addOnDescription = selectedAddOns.map(({ label }) => label).join(', ')
   const drinkDescription = `${recipe.size} / ${recipe.temperature} / ${recipe.sweetness} sweetness${addOnDescription ? ` / ${addOnDescription}` : ''}.`
@@ -242,9 +243,10 @@ function MatchaMixer() {
     foam && `foam-${foam.value}`,
     `step-${step}`,
     step === 2 && 'is-whisking',
-    step >= 2 && step < totalSteps && 'is-whisked',
+    step >= 2 && step < 4 && 'is-whisked',
     step >= 3 && 'has-serving-cup',
-    ready && 'is-pouring',
+    step === 4 && 'is-pouring',
+    step === 6 && 'is-stirring',
     ready && 'is-ready',
   ].filter(Boolean).join(' ')
   const chasenTines = Array.from({ length: 31 }, (_, index) => {
@@ -284,13 +286,24 @@ function MatchaMixer() {
   const advanceStep = () => {
     setStep((current) => current >= totalSteps ? 0 : current + 1)
   }
-  const actionLabels = ['ADD WATER', 'WHISK MATCHA', 'PREPARE CUP', 'POUR MATCHA', 'MAKE ANOTHER']
+  const actionLabels = [
+    'ADD WATER',
+    'WHISK MATCHA',
+    'PREPARE CUP',
+    'POUR MATCHA',
+    'ADD SWEETNESS',
+    'STIR IT IN',
+    foam ? 'ADD CLOUD FOAM' : 'FINISH CUP',
+    'MAKE ANOTHER',
+  ]
   const stepCopy = [
     'Your matcha is sifted into the bowl. Add 80°C water to begin.',
     'Water is in the bowl. Whisk briskly in an M-shaped motion.',
-    'Fine foam is ready. A real bowl takes about 15 seconds to whisk; set your cup and add-ins.',
-    `Pour into your ${recipe.size} ${recipe.temperature} cup.`,
-    `${blend.label} is ready in your ${recipe.size} ${recipe.temperature} cup.`,
+    `Fine foam is ready. A real bowl takes about 15 seconds to whisk; set your ${recipe.size} ${recipe.temperature} cup.`,
+    `Your ${recipe.size} ${recipe.temperature} cup is ready. Pour in the matcha.`,
+    'The matcha is in the cup. Add your selected sweetness and extras.',
+    'Your sweetness and extras are in. Give the drink a quick stir.',
+    foam ? `Finish with your selected ${foam.label}.` : 'The drink is stirred. Finish your cup.',
   ]
 
   return (
@@ -384,21 +397,21 @@ function MatchaMixer() {
             '--sweetener-color': recipe.sweetness === '0%' ? blend.accent : recipe.sweetness === '75%' ? '#d4bb68' : '#b9b66f',
             '--sweetness-opacity': sweetnessOpacity,
             '--foam-color': foam?.color || 'transparent',
-            '--bowl-level': step === 0 ? '0%' : step === 1 ? '38%' : step < totalSteps ? '46%' : '0%',
-            '--liquid-level': ready ? '76%' : '0%',
+            '--bowl-level': step === 0 ? '0%' : step === 1 ? '38%' : step < 4 ? '46%' : '0%',
+            '--liquid-level': hasPoured ? '76%' : '0%',
           }}
         >
           <div className="mix-prep">
             <div
               className="mix-bowl"
               role="img"
-              aria-label={ready ? 'Empty chawan after pouring' : `Chawan with ${blend.label}`}
+              aria-label={hasPoured ? 'Empty chawan after pouring' : `Chawan with ${blend.label}`}
             >
               <span className="mix-bowl-powder" />
               <span className="mix-bowl-liquid">
                 <span className="mix-liquid-pattern" />
               </span>
-              {step >= 2 && step < totalSteps && <span className="mix-bowl-foam" />}
+              {step >= 2 && step < 4 && <span className="mix-bowl-foam" />}
               <span className="mix-bowl-foot" />
             </div>
             <svg className="mix-whisk" viewBox="0 0 120 300" aria-hidden="true">
@@ -422,18 +435,15 @@ function MatchaMixer() {
           </div>
           <div className={`mix-serving-cup size-${recipe.size}`} role="img" aria-hidden={step < 3} aria-label={`${blend.label}, ${recipe.size} ${recipe.temperature} cup, ${sweetness.label} sweetness${addOnDescription ? `, ${addOnDescription}` : ''}`}>
             <span className="mix-serving-liquid mix-liquid">
-              <span className="mix-liquid-pattern" />
-              {foam && <span className="mix-foam" />}
+              {step >= 5 && <span className="mix-liquid-pattern" />}
+              {foam && ready && <span className="mix-foam" />}
               {recipe.temperature === 'cold' && <span className="mix-ice mix-ice-one" />}
               {recipe.temperature === 'cold' && <span className="mix-ice mix-ice-two" />}
               {recipe.temperature === 'cold' && <span className="mix-ice mix-ice-three" />}
             </span>
             <span className="mix-cup-shine" />
           </div>
-          {recipe.temperature === 'hot' && step >= 3 && <span className="mix-steam" aria-hidden="true"><i /><i /><i /></span>}
-          <svg className="mix-pour-stream" viewBox="0 0 120 100" aria-hidden="true">
-            <path pathLength="1" d="M3 5C28 25 51 60 108 86" />
-          </svg>
+          {recipe.temperature === 'hot' && hasPoured && <span className="mix-steam" aria-hidden="true"><i /><i /><i /></span>}
         </div>
         <div
           className="mix-progress"
