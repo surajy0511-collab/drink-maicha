@@ -417,7 +417,7 @@ img { display: block; max-width: 100%; }
   .pour-item-visual { height:clamp(240px,30vw,310px); }
   .pour-item p { font-size:clamp(1.05rem,2.2vw,1.3rem); }
   .pour-item > div:not(.pour-item-visual) { width:100%; }
-  .matcha-game { grid-template-columns:minmax(0,1fr); gap:42px; padding:84px 36px; }
+  .matcha-game { grid-template-columns:minmax(0,1fr); gap:42px; padding:108px 36px 84px; }
   .matcha-game-copy { max-width:860px; }
   .matcha-game-title { font-size:clamp(3.75rem,10.5vw,6rem); }
   .mix-intro { margin:24px 0 32px; }
@@ -526,7 +526,7 @@ img { display: block; max-width: 100%; }
   .pour-item h3 { font-size:0.7875rem; letter-spacing:.08em; }
   .pour-item p { font-size:1rem; line-height:1.17; }
   .pour-item .pour-number { font-size:10px; }
-  .matcha-game { gap:28px; padding:68px 20px; }
+  .matcha-game { gap:28px; padding:100px 20px 68px; }
   .mix-kicker { font-size:.68rem; letter-spacing:.12em; }
   .matcha-game-title { font-size:clamp(3.225rem,13.5vw,4.5rem); }
   .mix-intro { margin:20px 0 28px; font-size:1.18rem; }
