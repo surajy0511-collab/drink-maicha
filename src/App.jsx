@@ -221,12 +221,12 @@ function MatchaMixer() {
     addOns: [],
     }
   })
-  const [strokes, setStrokes] = useState(0)
-  const totalStrokes = 7
+  const [step, setStep] = useState(0)
+  const totalSteps = 4
   const blend = matchaBlends.find(({ value }) => value === recipe.blend)
   const selectedAddOns = matchaAddOns.filter(({ value }) => recipe.addOns.includes(value))
   const foam = selectedAddOns.find(({ kind }) => kind === 'foam')
-  const ready = strokes === totalStrokes
+  const ready = step === totalSteps
   const addOnDescription = selectedAddOns.map(({ label }) => label).join(', ')
   const drinkDescription = `${recipe.size} / ${recipe.temperature} / ${recipe.sweetness} sweetness${addOnDescription ? ` / ${addOnDescription}` : ''}.`
   const sweetness = matchaSweetness.find(({ value }) => value === recipe.sweetness)
@@ -240,23 +240,27 @@ function MatchaMixer() {
     recipe.addOns.includes('agave') && 'has-agave',
     recipe.addOns.includes('oat-milk') && 'has-oat-milk',
     foam && `foam-${foam.value}`,
-    strokes > 0 && !ready && 'is-mixing',
+    `step-${step}`,
+    step === 2 && 'is-whisking',
+    step >= 2 && step < totalSteps && 'is-whisked',
+    step >= 3 && 'has-serving-cup',
+    ready && 'is-pouring',
     ready && 'is-ready',
   ].filter(Boolean).join(' ')
-  const chasenTines = Array.from({ length: 25 }, (_, index) => {
-    const position = index / 24
+  const chasenTines = Array.from({ length: 31 }, (_, index) => {
+    const position = index / 30
     const rootX = 46 + position * 28
     const flareX = 18 + position * 84
     const tipX = 28 + position * 64
-    const tipY = 323 - Math.sin(Math.PI * position) * 14
-    const curlX = (0.5 - position) * 16
+    const tipY = 286 - Math.sin(Math.PI * position) * 12
+    const curlX = (0.5 - position) * 10
     const controlX = rootX + (flareX - rootX) * 0.55
-    return `M${rootX.toFixed(1)} 143 C${controlX.toFixed(1)} 190 ${flareX.toFixed(1)} 226 ${flareX.toFixed(1)} 268 C${flareX.toFixed(1)} 286 ${(tipX + curlX).toFixed(1)} ${(tipY - 15).toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`
+    return `M${rootX.toFixed(1)} 100 C${controlX.toFixed(1)} 132 ${flareX.toFixed(1)} 164 ${flareX.toFixed(1)} 204 C${flareX.toFixed(1)} 232 ${(tipX + curlX).toFixed(1)} ${(tipY - 16).toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`
   })
 
   const chooseOption = (key, value) => {
     setRecipe((current) => ({ ...current, [key]: value }))
-    setStrokes(0)
+    setStep(0)
   }
 
   const toggleAddOn = (value) => {
@@ -274,19 +278,34 @@ function MatchaMixer() {
             value,
           ],
     }))
-    setStrokes(0)
+    setStep(0)
   }
 
-  const whisk = () => {
-    setStrokes((current) => current >= totalStrokes ? 0 : current + 1)
+  const advanceStep = () => {
+    setStep((current) => current >= totalSteps ? 0 : current + 1)
   }
+  const actionLabels = ['ADD WATER', 'WHISK MATCHA', 'PREPARE CUP', 'POUR MATCHA', 'MAKE ANOTHER']
+  const stageLabels = [
+    'SIFT THE MATCHA',
+    'ADD 80°C WATER',
+    'WHISK TO FOAM',
+    `${recipe.size.toUpperCase()} ${recipe.temperature.toUpperCase()}`,
+    'YOUR CUP IS READY',
+  ]
+  const stepCopy = [
+    'Your matcha is sifted into the bowl. Add 80°C water to begin.',
+    'Water is in the bowl. Whisk briskly in an M-shaped motion.',
+    'Fine foam is ready. A real bowl takes about 15 seconds to whisk; set your cup and add-ins.',
+    `Pour into your ${recipe.size} ${recipe.temperature} cup.`,
+    `${blend.label} is ready in your ${recipe.size} ${recipe.temperature} cup.`,
+  ]
 
   return (
     <section className="matcha-game" id="mix" aria-labelledby="matcha-game-title">
       <div className="matcha-game-copy">
         <p className="mix-kicker">A LITTLE PLAY BEFORE YOUR POUR</p>
         <h2 className="matcha-game-title" id="matcha-game-title">WHISK UP<br /><em>your own.</em></h2>
-        <p className="mix-intro">Start with one of our matcha favourites, make it yours with a few little extras, then give your cup seven good whisk strokes.</p>
+        <p className="mix-intro">Sift, add 80°C water, whisk it smooth, then pour into a cup made to your size and taste.</p>
 
         <div className="mix-controls">
           <fieldset className="mix-choice mix-choice-blend">
@@ -360,8 +379,8 @@ function MatchaMixer() {
 
       <div className="mix-play">
         <div className="mix-play-heading">
-          <span>THE WHISKING RITUAL</span>
-          <span>{String(strokes).padStart(2, '0')} / 07</span>
+          <span>THE MATCHA RITUAL</span>
+          <span>{String(step).padStart(2, '0')} / {String(totalSteps).padStart(2, '0')}</span>
         </div>
         <div
           className={cupClasses}
@@ -372,15 +391,44 @@ function MatchaMixer() {
             '--sweetener-color': recipe.sweetness === '0%' ? blend.accent : recipe.sweetness === '75%' ? '#d4bb68' : '#b9b66f',
             '--sweetness-opacity': sweetnessOpacity,
             '--foam-color': foam?.color || 'transparent',
-            '--liquid-level': `${24 + (strokes / totalStrokes) * 58}%`,
+            '--bowl-level': step === 0 ? '0%' : step === 1 ? '38%' : step < totalSteps ? '46%' : '0%',
+            '--liquid-level': ready ? '76%' : '0%',
           }}
         >
-          <div
-            className="mix-cup"
-            role="img"
-            aria-label={`${blend.label}, ${recipe.temperature}, ${recipe.size}, ${sweetness.label} sweetness${addOnDescription ? `, ${addOnDescription}` : ''}`}
-          >
-            <span className="mix-liquid">
+          <div className="mix-prep">
+            <div
+              className="mix-bowl"
+              role="img"
+              aria-label={ready ? 'Empty chawan after pouring' : `Chawan with ${blend.label}`}
+            >
+              <span className="mix-bowl-powder" />
+              <span className="mix-bowl-liquid">
+                <span className="mix-liquid-pattern" />
+              </span>
+              {step >= 2 && step < totalSteps && <span className="mix-bowl-foam" />}
+              <span className="mix-bowl-foot" />
+            </div>
+            <svg className="mix-whisk" viewBox="0 0 120 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="chasen-bamboo" x1="0" x2="1">
+                  <stop offset="0" stopColor="#956d3f" />
+                  <stop offset=".22" stopColor="#e0c58f" />
+                  <stop offset=".52" stopColor="#f3dfae" />
+                  <stop offset=".82" stopColor="#c39b60" />
+                  <stop offset="1" stopColor="#8d6538" />
+                </linearGradient>
+              </defs>
+              <path className="chasen-handle" d="M43 10Q60 3 77 10L73 88Q60 96 47 88Z" />
+              <path className="chasen-grain" d="M49 19L50 78M55 15L56 84M65 15L64 84M71 19L70 78M44 29Q60 33 76 29" />
+              <path className="chasen-binding-band" d="M47 84Q60 89 73 84L72 101Q60 106 48 101Z" />
+              <path className="chasen-binding" d="M48 89Q60 94 72 89M48 94Q60 99 72 94M49 99Q60 104 71 99M49 87L57 102M56 89L64 103M63 89L70 101" />
+              <g className="chasen-tines">
+                {chasenTines.map((d, index) => <path key={index} d={d} />)}
+              </g>
+            </svg>
+          </div>
+          <div className={`mix-serving-cup size-${recipe.size}`} role="img" aria-hidden={step < 3} aria-label={`${blend.label}, ${recipe.size} ${recipe.temperature} cup, ${sweetness.label} sweetness${addOnDescription ? `, ${addOnDescription}` : ''}`}>
+            <span className="mix-serving-liquid mix-liquid">
               <span className="mix-liquid-pattern" />
               {foam && <span className="mix-foam" />}
               {recipe.temperature === 'cold' && <span className="mix-ice mix-ice-one" />}
@@ -389,52 +437,37 @@ function MatchaMixer() {
             </span>
             <span className="mix-cup-shine" />
           </div>
-          {recipe.temperature === 'hot' && <span className="mix-steam" aria-hidden="true"><i /><i /><i /></span>}
-          <svg className="mix-whisk" viewBox="0 0 120 360" aria-hidden="true">
-            <defs>
-              <linearGradient id="chasen-bamboo" x1="0" x2="1">
-                <stop offset="0" stopColor="#956d3f" />
-                <stop offset=".22" stopColor="#e0c58f" />
-                <stop offset=".52" stopColor="#f3dfae" />
-                <stop offset=".82" stopColor="#c39b60" />
-                <stop offset="1" stopColor="#8d6538" />
-              </linearGradient>
-            </defs>
-            <path className="chasen-handle" d="M43 15Q60 7 77 15L73 132Q60 140 47 132Z" />
-            <path className="chasen-grain" d="M49 25L50 120M55 20L56 126M65 20L64 126M71 25L70 120M44 39Q60 43 76 39" />
-            <path className="chasen-binding-band" d="M47 128Q60 133 73 128L72 145Q60 150 48 145Z" />
-            <path className="chasen-binding" d="M48 133Q60 138 72 133M48 138Q60 143 72 138M49 143Q60 148 71 143M49 131L57 146M56 133L64 147M63 133L70 145" />
-            <g className="chasen-tines">
-              {chasenTines.map((d, index) => <path key={index} d={d} />)}
-            </g>
+          {recipe.temperature === 'hot' && step >= 3 && <span className="mix-steam" aria-hidden="true"><i /><i /><i /></span>}
+          <svg className="mix-pour-stream" viewBox="0 0 120 100" aria-hidden="true">
+            <path pathLength="1" d="M3 5C28 25 51 60 108 86" />
           </svg>
-          <span className="mix-stage-note" aria-hidden="true">FRESHLY<br />WHISKED</span>
+          <span className="mix-stage-note" aria-hidden="true">{stageLabels[step]}</span>
         </div>
         <div
           className="mix-progress"
           role="progressbar"
-          aria-label="Whisking progress"
+          aria-label="Matcha preparation progress"
           aria-valuemin={0}
-          aria-valuemax={totalStrokes}
-          aria-valuenow={strokes}
+          aria-valuemax={totalSteps}
+          aria-valuenow={step}
         >
-          <span style={{ width: `${(strokes / totalStrokes) * 100}%` }} />
+          <span style={{ width: `${(step / totalSteps) * 100}%` }} />
         </div>
         <p className="mix-whisk-hint" aria-hidden="true">
-          <span>CLICK HERE</span>
-          <svg viewBox="0 0 16 22"><path d="M8 1v18m0 0-6-6m6 6 6-6" /></svg>
+          <span>{ready ? 'YOUR CUP IS READY' : 'CLICK HERE'}</span>
+          {!ready && <svg viewBox="0 0 16 22"><path d="M8 1v18m0 0-6-6m6 6 6-6" /></svg>}
         </p>
         <button
           className="mix-whisk-button"
           type="button"
-          onClick={whisk}
-          aria-label={ready ? 'Make another matcha' : `Whisk the matcha, stroke ${strokes + 1} of ${totalStrokes}`}
+          onClick={advanceStep}
+          aria-label={ready ? 'Make another matcha' : `${actionLabels[step]}, step ${step + 1} of ${totalSteps}`}
         >
-          <span>{ready ? 'MAKE ANOTHER' : 'WHISK IT'}</span>
-          <b aria-hidden="true">{ready ? '↻' : `${strokes}/07`}</b>
+          <span>{actionLabels[step]}</span>
+          <b aria-hidden="true">{ready ? '↻' : `${step}/0${totalSteps}`}</b>
         </button>
         <p className="mix-status" aria-live="polite">
-          {ready ? <><strong>{blend.label}.</strong> {drinkDescription}</> : strokes === 0 ? 'Tap the whisk seven times to bring your blend together.' : `${totalStrokes - strokes} more ${totalStrokes - strokes === 1 ? 'stroke' : 'strokes'} to your perfect cup.`}
+          {ready ? <><strong>{blend.label}.</strong> {drinkDescription}</> : stepCopy[step]}
         </p>
       </div>
     </section>
@@ -1164,7 +1197,6 @@ function SiteFooter() {
             <ResponsiveImage image={drinkImages.interior2} alt="Inside the drink maicha café" sizes="(max-width: 600px) 86vw, (max-width: 1100px) 44vw, 470px" />
             <figcaption className="footer-photo-note">your afternoon looks good from here</figcaption>
           </figure>
-          <span className="footer-sticker" aria-hidden="true">GOOD<br />CUPS<br />AHEAD</span>
         </div>
       </div>
       <div className="footer-bottom">
