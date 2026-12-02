@@ -243,6 +243,16 @@ function MatchaMixer() {
     strokes > 0 && !ready && 'is-mixing',
     ready && 'is-ready',
   ].filter(Boolean).join(' ')
+  const chasenTines = Array.from({ length: 25 }, (_, index) => {
+    const position = index / 24
+    const rootX = 46 + position * 28
+    const flareX = 18 + position * 84
+    const tipX = 28 + position * 64
+    const tipY = 323 - Math.sin(Math.PI * position) * 14
+    const curlX = (0.5 - position) * 16
+    const controlX = rootX + (flareX - rootX) * 0.55
+    return `M${rootX.toFixed(1)} 143 C${controlX.toFixed(1)} 190 ${flareX.toFixed(1)} 226 ${flareX.toFixed(1)} 268 C${flareX.toFixed(1)} 286 ${(tipX + curlX).toFixed(1)} ${(tipY - 15).toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`
+  })
 
   const chooseOption = (key, value) => {
     setRecipe((current) => ({ ...current, [key]: value }))
@@ -389,24 +399,13 @@ function MatchaMixer() {
                 <stop offset=".82" stopColor="#c39b60" />
                 <stop offset="1" stopColor="#8d6538" />
               </linearGradient>
-              <linearGradient id="chasen-tines" x1="0" x2="1">
-                <stop offset="0" stopColor="#987044" />
-                <stop offset=".48" stopColor="#f0d9a1" />
-                <stop offset="1" stopColor="#a77c49" />
-              </linearGradient>
             </defs>
-            <path className="chasen-handle" d="M52 14Q60 8 68 14L66 194Q60 201 54 194Z" />
-            <path className="chasen-grain" d="M57 24L57 177M63 28L62 181" />
-            <path className="chasen-binding" d="M53 181Q60 184 67 181M53 186Q60 189 67 186M53 191Q60 194 67 191" />
+            <path className="chasen-handle" d="M43 15Q60 7 77 15L73 132Q60 140 47 132Z" />
+            <path className="chasen-grain" d="M49 25L50 120M55 20L56 126M65 20L64 126M71 25L70 120M44 39Q60 43 76 39" />
+            <path className="chasen-binding-band" d="M47 128Q60 133 73 128L72 145Q60 150 48 145Z" />
+            <path className="chasen-binding" d="M48 133Q60 138 72 133M48 138Q60 143 72 138M49 143Q60 148 71 143M49 131L57 146M56 133L64 147M63 133L70 145" />
             <g className="chasen-tines">
-              <path d="M54 193C46 221 29 242 25 270C21 297 35 323 52 340" />
-              <path d="M55 193C49 222 37 245 36 272C35 299 43 322 56 342" />
-              <path d="M57 193C54 222 47 246 48 272C49 299 54 322 59 343" />
-              <path d="M59 193C59 222 57 246 59 272C61 299 62 323 61 344" />
-              <path d="M61 193C64 222 67 245 70 271C73 298 69 322 63 342" />
-              <path d="M63 193C70 221 82 242 88 269C94 296 84 321 68 340" />
-              <path d="M66 193C76 218 91 237 97 263C105 291 94 317 74 337" />
-              <path d="M52 198C41 223 24 247 22 272C20 300 34 326 50 342M68 198C79 223 96 247 98 272C100 300 86 326 70 342" />
+              {chasenTines.map((d, index) => <path key={index} d={d} />)}
             </g>
           </svg>
           <span className="mix-stage-note" aria-hidden="true">FRESHLY<br />WHISKED</span>

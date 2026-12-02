@@ -196,9 +196,11 @@ img { display: block; max-width: 100%; }
 .mix-whisk { position:absolute; z-index:5; top:4px; left:calc(50% + 26px); width:120px; height:360px; overflow:visible; transform-origin:50% 70%; filter:drop-shadow(3px 4px 3px rgba(77,36,17,.18)); }
 .chasen-handle { fill:url(#chasen-bamboo); stroke:#8b6439; stroke-width:1.5; }
 .chasen-grain { fill:none; stroke:rgba(119,78,38,.44); stroke-width:1.2; stroke-linecap:round; }
-.chasen-binding { fill:none; stroke:#79532e; stroke-width:2.4; stroke-linecap:round; }
-.chasen-tines { fill:none; stroke:url(#chasen-tines); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
-.chasen-tines path:last-child { stroke-width:1.6; opacity:.8; }
+.chasen-binding-band { fill:#382b20; stroke:#291f17; stroke-width:1; }
+.chasen-binding { fill:none; stroke:#32251a; stroke-width:1.4; stroke-linecap:round; }
+.chasen-tines { fill:none; stroke:#c8a06a; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round; }
+.chasen-tines path:nth-child(even) { stroke:#e3c796; opacity:.94; }
+.chasen-tines path:nth-child(odd) { stroke:#a67f51; opacity:.82; }
 .mix-stage-note { position:absolute; right:3%; bottom:22px; z-index:6; color:var(--brown); font-family:var(--display); font-size:1.3rem; line-height:.82; text-align:center; transform:rotate(8deg); }
 .mix-stage.is-mixing .mix-whisk { animation:mix-whisk .22s ease-in-out infinite alternate; }
 .mix-stage.is-mixing .mix-liquid { animation:mix-ripple .38s ease-in-out infinite alternate; }
