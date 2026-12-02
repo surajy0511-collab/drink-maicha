@@ -380,10 +380,34 @@ function MatchaMixer() {
             <span className="mix-cup-shine" />
           </div>
           {recipe.temperature === 'hot' && <span className="mix-steam" aria-hidden="true"><i /><i /><i /></span>}
-          <svg className="mix-whisk" viewBox="0 0 56 210" aria-hidden="true">
-            <path d="M28 7v119" />
-            <path d="M28 124c-18 2-23 13-19 28 4 14 14 28 19 31 5-3 15-17 19-31 4-15-1-26-19-28Z" />
-            <path d="M28 125c-10 13-11 38 0 58m0-58c10 13 11 38 0 58m-15-49c-2 16 4 37 15 49m15-49c2 16-4 37-15 49" />
+          <svg className="mix-whisk" viewBox="0 0 120 360" aria-hidden="true">
+            <defs>
+              <linearGradient id="chasen-bamboo" x1="0" x2="1">
+                <stop offset="0" stopColor="#956d3f" />
+                <stop offset=".22" stopColor="#e0c58f" />
+                <stop offset=".52" stopColor="#f3dfae" />
+                <stop offset=".82" stopColor="#c39b60" />
+                <stop offset="1" stopColor="#8d6538" />
+              </linearGradient>
+              <linearGradient id="chasen-tines" x1="0" x2="1">
+                <stop offset="0" stopColor="#987044" />
+                <stop offset=".48" stopColor="#f0d9a1" />
+                <stop offset="1" stopColor="#a77c49" />
+              </linearGradient>
+            </defs>
+            <path className="chasen-handle" d="M52 14Q60 8 68 14L66 194Q60 201 54 194Z" />
+            <path className="chasen-grain" d="M57 24L57 177M63 28L62 181" />
+            <path className="chasen-binding" d="M53 181Q60 184 67 181M53 186Q60 189 67 186M53 191Q60 194 67 191" />
+            <g className="chasen-tines">
+              <path d="M54 193C46 221 29 242 25 270C21 297 35 323 52 340" />
+              <path d="M55 193C49 222 37 245 36 272C35 299 43 322 56 342" />
+              <path d="M57 193C54 222 47 246 48 272C49 299 54 322 59 343" />
+              <path d="M59 193C59 222 57 246 59 272C61 299 62 323 61 344" />
+              <path d="M61 193C64 222 67 245 70 271C73 298 69 322 63 342" />
+              <path d="M63 193C70 221 82 242 88 269C94 296 84 321 68 340" />
+              <path d="M66 193C76 218 91 237 97 263C105 291 94 317 74 337" />
+              <path d="M52 198C41 223 24 247 22 272C20 300 34 326 50 342M68 198C79 223 96 247 98 272C100 300 86 326 70 342" />
+            </g>
           </svg>
           <span className="mix-stage-note" aria-hidden="true">FRESHLY<br />WHISKED</span>
         </div>
@@ -397,6 +421,10 @@ function MatchaMixer() {
         >
           <span style={{ width: `${(strokes / totalStrokes) * 100}%` }} />
         </div>
+        <p className="mix-whisk-hint" aria-hidden="true">
+          <span>CLICK HERE</span>
+          <svg viewBox="0 0 16 22"><path d="M8 1v18m0 0-6-6m6 6 6-6" /></svg>
+        </p>
         <button
           className="mix-whisk-button"
           type="button"
