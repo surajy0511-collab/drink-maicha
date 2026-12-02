@@ -285,13 +285,6 @@ function MatchaMixer() {
     setStep((current) => current >= totalSteps ? 0 : current + 1)
   }
   const actionLabels = ['ADD WATER', 'WHISK MATCHA', 'PREPARE CUP', 'POUR MATCHA', 'MAKE ANOTHER']
-  const stageLabels = [
-    'SIFT THE MATCHA',
-    'ADD 80°C WATER',
-    'WHISK TO FOAM',
-    `${recipe.size.toUpperCase()} ${recipe.temperature.toUpperCase()}`,
-    'YOUR CUP IS READY',
-  ]
   const stepCopy = [
     'Your matcha is sifted into the bowl. Add 80°C water to begin.',
     'Water is in the bowl. Whisk briskly in an M-shaped motion.',
@@ -441,7 +434,6 @@ function MatchaMixer() {
           <svg className="mix-pour-stream" viewBox="0 0 120 100" aria-hidden="true">
             <path pathLength="1" d="M3 5C28 25 51 60 108 86" />
           </svg>
-          <span className="mix-stage-note" aria-hidden="true">{stageLabels[step]}</span>
         </div>
         <div
           className="mix-progress"
