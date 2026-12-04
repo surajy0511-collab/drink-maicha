@@ -473,9 +473,9 @@ img { display: block; max-width: 100%; }
 @media (min-width: 601px) and (max-width: 1100px) {
   .hero { min-height:min(640px, 100svh); }
   .hero-logo { top:7vh; width:clamp(230px,33vw,275px); }
-  .hero-title { left:20px; top:50%; bottom:auto; width:62%; font-size:clamp(2.925rem,6vw,4.125rem); }
+  .hero-title { left:20px; top:45%; bottom:auto; width:62%; font-size:clamp(2.925rem,6vw,4.125rem); }
   .hero-note { top:min(50vh,390px); left:auto; right:20px; max-width:215px; font-size:1.15rem; text-align:right; }
-  .hero-cup { width:clamp(245px,32vw,340px); height:min(41vw,370px); right:18vw; top:5vh; }
+  .hero-cup { width:clamp(245px,32vw,340px); height:min(41vw,370px); right:14vw; top:13vh; }
   .hero-brush-one { width:20vw; }
   .about-copy { padding:85px 36px 45px; }
   .about h2, .about h1.display { font-size:clamp(4.5rem,10.5vw,6rem); }
@@ -499,9 +499,9 @@ img { display: block; max-width: 100%; }
   .menu-links a span { font-size:10px; margin-right:12px; }
   .hero { min-height:min(680px, 100svh); }
   .hero-logo { width:205px; }
-  .hero-title { left:16px; top:50%; bottom:auto; width:60%; font-size:clamp(2.1rem,9.75vw,3rem); line-height:.8; }
+  .hero-title { left:16px; top:42%; bottom:auto; width:60%; font-size:clamp(2.1rem,9.75vw,3rem); line-height:.8; }
   .hero-note { top:auto; right:auto; bottom:75px; left:16px; max-width:190px; font-size:1.05rem; text-align:left; }
-  .hero-cup { width:270px; height:350px; right:-75px; top:80px; }
+  .hero-cup { width:270px; height:350px; right:-75px; top:160px; }
   .hero-brush-one { width:135px; right:-24px; top:135px; }
   .about-copy { padding:75px 20px 38px; }
   .about h2, .about h1.display { font-size:clamp(3.45rem,15.75vw,4.875rem); }
