@@ -609,14 +609,17 @@ function HeroSection() {
       <div className="hero-logo"><img src={drinkImages.logo} alt="drink maicha" /></div>
       <h1 className="hero-title">
         <span className="word">NEW</span><span className="word">AGE</span><span className="word">TEA</span>
-        <span className="word amp">&amp;</span><span className="word">SPECIALTY</span><span className="word">BEVERAGES</span>
+        <br className="hero-tablet-break" />
+        <span className="word amp">&amp;</span><span className="word">SPECIALTY</span>
+        <br className="hero-tablet-break" />
+        <span className="word">BEVERAGES</span>
       </h1>
       <p className="hero-note">made for the curious,<br />the spontaneous &amp; anyone<br />craving something different.</p>
       <ResponsiveImage
         image={drinkImages.matcha}
         className="hero-cup"
         alt="Iced matcha beverage"
-        sizes="(max-width: 600px) 270px, (max-width: 1100px) 340px, 450px"
+        sizes="(max-width: 600px) 270px, (max-width: 1100px) 320px, 450px"
         loading="eager"
         fetchPriority="high"
         data-parallax
