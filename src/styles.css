@@ -273,7 +273,6 @@ img { display: block; max-width: 100%; }
 .origin-photo figcaption { font-size:.9rem; margin-top:8px; transform:rotate(-2deg); }
 .origin-photo-main { margin:8vh 0 0; }
 .origin-photo-hand { margin:-3vh 0 0 1vw; transform:rotate(-7deg); }
-.origin-close { position:absolute; z-index:3; bottom:4vh; left:5vw; width:66%; margin:0; font-family:var(--sans); letter-spacing:.12em; font-size:clamp(.75rem,1.2vw,1.1rem); }
 
 .space {
   position:relative;
@@ -450,7 +449,6 @@ img { display: block; max-width: 100%; }
   .origin-photo img { height:clamp(150px,27vw,210px); }
   .origin-photo-main { margin:10px 0 0 0; }
   .origin-photo-hand { margin:40px 0 0 8%; }
-  .origin-close { position:relative; left:auto; bottom:auto; width:90%; margin:55px 0 0; }
   .space { grid-template-columns:1fr; padding:70px 20px; }
   .space-collage { height:clamp(480px,85vw,720px); }
   .space-copy { padding:20px 10px 0; }
@@ -580,7 +578,6 @@ img { display: block; max-width: 100%; }
   .origin-photo-main { margin:0; }
   .origin-photo-hand { margin:28px 0 0; }
   .origin-photo figcaption { font-size:.75rem; }
-  .origin-close { width:100%; margin-top:38px; font-size:.72rem; line-height:1.35; }
   .space { padding:55px 16px; }
   .space-collage { height:470px; }
   .space-a { width:37%; height:58%; }
@@ -1501,44 +1498,6 @@ img { display: block; max-width: 100%; }
   line-height: 1.4;
 }
 
-.workshop-experience-price {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 17px;
-  border-top: 1px solid rgba(77,36,17,.28);
-}
-
-.workshop-experience-price span {
-  font: 600 .65rem var(--sans);
-  letter-spacing: .1em;
-}
-
-.workshop-experience-price strong {
-  color: var(--blue);
-  font: 700 2rem var(--display);
-}
-
-.workshop-experiences-includes {
-  max-width: 930px;
-  margin: 34px auto 0;
-  text-align: center;
-  line-height: 1.5;
-}
-
-.workshop-experiences-includes strong {
-  color: var(--blue);
-  font: 700 .7rem var(--sans);
-  letter-spacing: .1em;
-}
-
-.workshop-experiences-note {
-  font-size: .86rem;
-  opacity: .8;
-}
-
 .workshop-experiences-cta {
   display: flex;
   align-items: center;
@@ -1615,10 +1574,6 @@ img { display: block; max-width: 100%; }
 
   .workshop-experience-content {
     padding: 20px;
-  }
-
-  .workshop-experiences-includes {
-    text-align: left;
   }
 
   .workshop-experiences-cta {
@@ -1824,4 +1779,76 @@ img { display: block; max-width: 100%; }
   .mascot-story-nav a[aria-current="step"] span {
     color: var(--blue);
   }
+}
+
+.nav-logo { width:240px; }
+.hero-mascot {
+  position:absolute;
+  z-index:4;
+  top:36vh;
+  right:4vw;
+  width:clamp(60px,6vw,80px);
+  height:auto;
+  filter:drop-shadow(6px 8px 8px rgba(43,52,146,.12));
+}
+.about-mascot-card { position:relative; padding:12px; }
+.about-mascot-card figcaption,
+.mascot-story-beat figcaption,
+.origin-photo figcaption,
+.gallery-item figcaption,
+.experience-workshop-photo figcaption,
+.footer-photo-note {
+  color:var(--brown);
+  font:500 clamp(.62rem,.8vw,.8rem)/1.2 var(--sans);
+  letter-spacing:.06em;
+  text-align:left;
+  transform:none;
+}
+.about-mascot-card figcaption,
+.mascot-story-beat figcaption,
+.origin-photo figcaption,
+.gallery-item figcaption,
+.experience-workshop-photo figcaption,
+.footer-photo-note {
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  left:12px;
+  width:fit-content;
+  max-width:calc(100% - 24px);
+  margin:0;
+  padding:7px 9px;
+  background:var(--cream);
+}
+.about-mascot-card figcaption { right:16px; bottom:16px; left:16px; }
+.mascot-story-beat figure { padding:9px; }
+.origin-photo { position:relative; padding:10px; }
+.experience-workshop-photo { padding:10px; }
+.footer-photo { padding:13px; }
+.footer-photo-note { right:13px; bottom:13px; left:13px; font-size:clamp(.62rem,.8vw,.8rem); }
+.gallery-item { position:relative; padding:9px; }
+.gallery-item figcaption { left:12px; bottom:12px; }
+.gallery-item figcaption span { display:inline; margin:0 5px 0 0; font-size:inherit; }
+.origin-photo figcaption { right:10px; bottom:10px; left:10px; }
+.experience-workshop-photo figcaption { right:10px; bottom:10px; left:10px; }
+.footer-title { font-size:clamp(3.375rem,6.75vw,6rem); }
+
+@media (max-width: 1100px) {
+  .nav-logo { width:185px; }
+  .hero-mascot { top:100px; right:14px; width:66px; }
+}
+
+@media (max-width: 760px) {
+  .mascot-story-rail { grid-template-columns:minmax(0,1fr); }
+}
+
+@media (max-width: 600px) {
+  .nav-logo { width:170px; }
+  .hero-mascot { top:185px; right:10px; width:54px; }
+  .origin-photo,
+  .experience-workshop-photo { padding:7px; }
+  .gallery-item { padding:6px; }
+  .footer-photo { padding:8px; }
+  .footer-photo-note { right:8px; bottom:8px; left:8px; }
+  .footer-title { font-size:clamp(3rem,12.75vw,4.65rem); }
 }

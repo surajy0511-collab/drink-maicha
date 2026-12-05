@@ -86,43 +86,43 @@ function ResponsiveImage({ image, alt, sizes = '100vw', loading = 'lazy', fetchP
 }
 
 const matchaBlends = [
-  { value: 'signature', label: 'Signature Matcha', note: 'Jasmine milk tea + lychee', color: '#81964d', accent: '#c4d083' },
-  { value: 'latte', label: 'Matcha Latte', note: 'Fresh matcha + milk', color: '#91aa65', accent: '#e4dfb8' },
-  { value: 'guiltea', label: 'Guiltea Pleasure', note: 'Vanilla bean + white chocolate milk', color: '#a49554', accent: '#ead69a' },
-  { value: 'nine-to-five', label: '9-to-5', note: 'Earl Grey + matcha', color: '#657c43', accent: '#bdc582' },
-  { value: 'date-night', label: 'Date Night', note: 'Jasmine milk tea + matcha', color: '#91a85b', accent: '#d8d89a' },
-  { value: 'strawberry', label: 'Strawberry Matcha', note: 'Strawberry milk + matcha', color: '#a27d67', accent: '#e4b7a5' },
-  { value: 'dnd', label: 'DND', note: 'Matcha + water over ice', color: '#527338', accent: '#98b269' },
-  { value: 'coast-is-clear', label: 'Coast Is Clear', note: 'Matcha + coconut water', color: '#67917b', accent: '#bfd8bb' },
+  { value: 'signature', label: 'Signature Matcha', note: 'jasmine milk tea + lychee', color: '#81964d', accent: '#c4d083' },
+  { value: 'latte', label: 'Matcha Latte', note: 'fresh matcha + milk', color: '#91aa65', accent: '#e4dfb8' },
+  { value: 'guiltea', label: 'Guiltea Pleasure', note: 'vanilla bean + white chocolate milk', color: '#a49554', accent: '#ead69a' },
+  { value: 'nine-to-five', label: '9-to-5', note: 'earl grey + matcha', color: '#657c43', accent: '#bdc582' },
+  { value: 'date-night', label: 'Date Night', note: 'jasmine milk tea + matcha', color: '#91a85b', accent: '#d8d89a' },
+  { value: 'strawberry', label: 'Strawberry Matcha', note: 'strawberry milk + matcha', color: '#a27d67', accent: '#e4b7a5' },
+  { value: 'dnd', label: 'DND', note: 'matcha + water over ice', color: '#527338', accent: '#98b269' },
+  { value: 'coast-is-clear', label: 'Coast Is Clear', note: 'matcha + coconut water', color: '#67917b', accent: '#bfd8bb' },
 ]
 const recommendationQuestions = [
   {
     title: 'What kind of flavour feels like you?',
     answers: [
-      { label: 'Creamy & classic', note: 'Fresh matcha and milk', scores: { latte: 2, guiltea: 1 } },
-      { label: 'Floral & playful', note: 'Jasmine, with a fruity twist', scores: { signature: 2, 'date-night': 2 } },
-      { label: 'Sweet little treat', note: 'A dessert-like matcha', scores: { guiltea: 2, strawberry: 1 } },
-      { label: 'Bright & tea-forward', note: 'A clear, brewed tea note', scores: { 'nine-to-five': 2, dnd: 1, 'coast-is-clear': 1 } },
+      { label: 'Creamy & classic', note: 'fresh matcha and milk', scores: { latte: 2, guiltea: 1 } },
+      { label: 'Floral & playful', note: 'jasmine, with a fruity twist', scores: { signature: 2, 'date-night': 2 } },
+      { label: 'Sweet little treat', note: 'a dessert-like matcha', scores: { guiltea: 2, strawberry: 1 } },
+      { label: 'Bright & tea-forward', note: 'a clear, brewed tea note', scores: { 'nine-to-five': 2, dnd: 1, 'coast-is-clear': 1 } },
     ],
   },
   {
     title: 'What is your afternoon energy?',
     answers: [
-      { label: 'Slow & steady', note: 'A gentle, familiar pause', scores: { latte: 1, 'date-night': 1 } },
-      { label: 'Curious & playful', note: 'Something a little unexpected', scores: { signature: 1, 'nine-to-five': 1, guiltea: 1 } },
-      { label: 'Fresh & focused', note: 'Clean and uncomplicated', scores: { dnd: 1, 'coast-is-clear': 1, 'nine-to-five': 1 } },
-      { label: 'Sweet tooth first', note: 'A little treat-yourself moment', scores: { guiltea: 1, strawberry: 1 } },
+      { label: 'Slow & steady', note: 'a gentle, familiar pause', scores: { latte: 1, 'date-night': 1 } },
+      { label: 'Curious & playful', note: 'something a little unexpected', scores: { signature: 1, 'nine-to-five': 1, guiltea: 1 } },
+      { label: 'Fresh & focused', note: 'clean and uncomplicated', scores: { dnd: 1, 'coast-is-clear': 1, 'nine-to-five': 1 } },
+      { label: 'Sweet tooth first', note: 'a little treat-yourself moment', scores: { guiltea: 1, strawberry: 1 } },
     ],
   },
   {
     title: 'Which base would you reach for?',
     answers: [
-      { label: 'Milk / latte-style', note: 'Soft, creamy and familiar', scores: { latte: 1, signature: 1, 'date-night': 1, guiltea: 1, strawberry: 1 } },
-      { label: 'Jasmine milk tea', note: 'Floral and fragrant', scores: { signature: 2, 'date-night': 2 } },
-      { label: 'Strawberry milk', note: 'Fruity and playful', scores: { strawberry: 3 } },
-      { label: 'Water over ice', note: 'Just matcha and water', scores: { dnd: 3 } },
-      { label: 'Coconut water', note: 'A crisp, refreshing base', scores: { 'coast-is-clear': 3 } },
-      { label: 'Vanilla + white chocolate milk', note: 'A rich, sweet pairing', scores: { guiltea: 3 } },
+      { label: 'Milk / latte-style', note: 'soft, creamy and familiar', scores: { latte: 1, signature: 1, 'date-night': 1, guiltea: 1, strawberry: 1 } },
+      { label: 'Jasmine milk tea', note: 'floral and fragrant', scores: { signature: 2, 'date-night': 2 } },
+      { label: 'Strawberry milk', note: 'fruity and playful', scores: { strawberry: 3 } },
+      { label: 'Water over ice', note: 'just matcha and water', scores: { dnd: 3 } },
+      { label: 'Coconut water', note: 'a crisp, refreshing base', scores: { 'coast-is-clear': 3 } },
+      { label: 'Vanilla + white chocolate milk', note: 'a rich, sweet pairing', scores: { guiltea: 3 } },
     ],
   },
 ]
@@ -297,21 +297,21 @@ function MatchaMixer() {
     'MAKE ANOTHER',
   ]
   const stepCopy = [
-    'Your matcha is sifted into the bowl. Add 80°C water to begin.',
-    'Water is in the bowl. Whisk briskly in an M-shaped motion.',
-    `Fine foam is ready. A real bowl takes about 15 seconds to whisk; set your ${recipe.size} ${recipe.temperature} cup.`,
-    `Your ${recipe.size} ${recipe.temperature} cup is ready. Pour in the matcha.`,
-    'The matcha is in the cup. Add your selected sweetness and extras.',
-    'Your sweetness and extras are in. Give the drink a quick stir.',
-    foam ? `Finish with your selected ${foam.label}.` : 'The drink is stirred. Finish your cup.',
+    'your matcha is sifted into the bowl. add 80°C water to begin',
+    'water is in the bowl. whisk briskly in an m-shaped motion',
+    `fine foam is ready. a real bowl takes about 15 seconds to whisk; set your ${recipe.size} ${recipe.temperature} cup`,
+    `your ${recipe.size} ${recipe.temperature} cup is ready. pour in the matcha`,
+    'the matcha is in the cup. add your selected sweetness and extras',
+    'your sweetness and extras are in. give the drink a quick stir',
+    foam ? `finish with your selected ${foam.label}` : 'the drink is stirred. finish your cup',
   ]
 
   return (
     <section className="matcha-game" id="mix" aria-labelledby="matcha-game-title">
       <div className="matcha-game-copy">
         <p className="mix-kicker">A LITTLE PLAY BEFORE YOUR POUR</p>
-        <h2 className="matcha-game-title" id="matcha-game-title">WHISK UP<br /><em>your own.</em></h2>
-        <p className="mix-intro">Sift, add 80°C water, whisk it smooth, then pour into a cup made to your size and taste.</p>
+        <h2 className="matcha-game-title" id="matcha-game-title">WHISK UP<br /><em>your own</em></h2>
+        <p className="mix-intro">sift, add 80°C water, whisk it smooth, then pour into a cup made to your size and taste</p>
 
         <div className="mix-controls">
           <fieldset className="mix-choice mix-choice-blend">
@@ -378,7 +378,7 @@ function MatchaMixer() {
                 </button>
               ))}
             </div>
-            <p className="mix-addon-hint">Pick as many as you like, or keep it simple.</p>
+            <p className="mix-addon-hint">pick as many as you like, or keep it simple</p>
           </fieldset>
         </div>
       </div>
@@ -510,8 +510,8 @@ function MatchaRecommendationPage() {
     <>
       <header className="recommendation-intro">
         <p className="kicker">THREE QUESTIONS / ONE VERY GOOD CUP</p>
-        <h1>FIND YOUR<br /><em>MATCHA.</em></h1>
-        <p>A little about your mood, a little about your flavour moodboard — then a matcha from our menu that feels like you.</p>
+        <h1>FIND YOUR<br /><em>MATCHA</em></h1>
+        <p>a little about your mood, a little about your flavour moodboard — then a matcha from our menu that feels like you</p>
       </header>
       <section className="matcha-quiz" aria-label="Matcha recommendation quiz">
         <div className="quiz-card">
@@ -555,7 +555,7 @@ function MatchaRecommendationPage() {
               <p className="quiz-kicker">YOUR MATCHA MATCH IS</p>
               <h2>{result.label}</h2>
               <p className="quiz-result-note">{result.note}</p>
-              <p>Picked from the drinks and flavour notes already on our menu — made to match the answers you chose.</p>
+              <p>picked from the drinks and flavour notes already on our menu — made to match the answers you chose</p>
               <div className="quiz-result-actions">
                 <a className="quiz-next" href={`${siteUrls.game}?blend=${encodeURIComponent(result.value)}`}>WHISK THIS BLEND <span aria-hidden="true"></span></a>
                 <button className="quiz-back" type="button" onClick={startAgain}>TRY AGAIN</button>
@@ -563,7 +563,7 @@ function MatchaRecommendationPage() {
             </div>
           )}
         </div>
-        <p className="quiz-footnote">Every cup is a little different. If you’re still deciding, our team can help you find your pour.</p>
+        <p className="quiz-footnote">every cup is a little different. if you’re still deciding, our team can help you find your pour</p>
       </section>
     </>
   )
@@ -586,8 +586,8 @@ function GalleryPage() {
     <>
       <header className="gallery-intro">
         <p className="kicker">THE SPACE / THE WHISK / THE PEOPLE</p>
-        <h1>A LITTLE LOOK<br /><em>AROUND.</em></h1>
-        <p>Step into our Castle Street hideaway and catch a few moments from the gatherings, cups and creative afternoons that happen here.</p>
+        <h1>A LITTLE LOOK<br /><em>AROUND</em></h1>
+        <p>step into our castle street hideaway and catch a few moments from the gatherings, cups and creative afternoons that happen here</p>
       </header>
       <section className="gallery-grid" aria-label="Drink Maicha café and experiences gallery">
         {moments.map((moment, index) => (
@@ -614,7 +614,7 @@ function HeroSection() {
         <br className="hero-tablet-break" />
         <span className="word">BEVERAGES</span>
       </h1>
-      <p className="hero-note">made for the curious,<br />the spontaneous &amp; anyone<br />craving something different.</p>
+      <p className="hero-note">made for the curious,<br />the spontaneous &amp; anyone<br />craving something different</p>
       <ResponsiveImage
         image={drinkImages.matcha}
         className="hero-cup"
@@ -623,6 +623,13 @@ function HeroSection() {
         loading="eager"
         fetchPriority="high"
         data-parallax
+      />
+      <ResponsiveImage
+        image={drinkImages.mascot}
+        className="hero-mascot"
+        alt="Drink Maicha mascot mark"
+        sizes="(max-width: 600px) 54px, (max-width: 1100px) 66px, 80px"
+        loading="eager"
       />
       <a className="scroll-cue" href="#pour"><span>scroll</span><i /></a>
     </section>
@@ -642,7 +649,7 @@ function PourSection() {
         <div>
           <p className="pour-number">01 /</p>
           <h3>MATCHA</h3>
-          <p>From our classic latte to Signature Matcha with jasmine milk tea and lychee. All our flavours are made in-house with only 100% real ingredients and 0 artificial additives.</p>
+          <p>from our classic latte to signature matcha with jasmine milk tea and lychee. all our flavours are made in-house with only 100% real ingredients and 0 artificial additives</p>
         </div>
       </article>
       <article className="pour-item tea reveal">
@@ -652,7 +659,7 @@ function PourSection() {
         <div>
           <p className="pour-number">02 /</p>
           <h3>SPECIALTY<br />TEA</h3>
-          <p>Brewed oolong, Earl Grey black tea with a vanilla honey cloud foam maybe? Or a jasmine limeaid on a hot day — warning: can be dangerously refreshing!</p>
+          <p>brewed oolong, earl grey black tea with a vanilla honey cloud foam maybe? or a jasmine limeaid on a hot day — warning: can be dangerously refreshing</p>
         </div>
       </article>
       <article className="pour-item coffee reveal">
@@ -662,7 +669,7 @@ function PourSection() {
         <div>
           <p className="pour-number">03 /</p>
           <h3>COFFEE</h3>
-          <p>Espresso drinks, cold brew with a salted praline cloud foam, and seasonal flavours like banana cake. All our flavours are made in-house and is sure to keep you coming back.</p>
+          <p>espresso drinks, cold brew with a salted praline cloud foam, and seasonal flavours like banana cake. all our flavours are made in-house and are sure to keep you coming back</p>
         </div>
       </article>
     </section>
@@ -675,14 +682,14 @@ function OrderOnline() {
       <div className="order-online-copy">
         <p className="kicker">YOUR CUP, YOUR CALL</p>
         <h2 id="order-online-title">ORDER<br /><em>ONLINE</em></h2>
-        <p>Find drink maicha on your favourite delivery app.</p>
+        <p>find drink maicha on your favourite delivery app</p>
       </div>
       <div className="order-platforms">
         {['Swiggy', 'Zomato'].map((platform) => (
           <div className="order-platform" key={platform}>
             <span className="order-platform-number">{platform === 'Swiggy' ? '01' : '02'} / DELIVERY</span>
             <h3>{platform}</h3>
-            <p>Coming soon.</p>
+            <p>coming soon</p>
             <a
   className="delivery-button"
   href={platform === 'Swiggy' ? 'https://www.swiggy.com/' : 'https://www.zomato.com/'}
@@ -790,12 +797,12 @@ const moveReview = (direction) => {
     <section className="customer-reviews" aria-labelledby="customer-reviews-title">
       <p className="kicker">A LITTLE LOVE FROM OUR COMMUNITY</p>
       <h2 id="customer-reviews-title">
-        GOOD CUPS.<br />
-        <em>KIND WORDS.</em>
+        GOOD CUPS, THEN<br />
+        <em>KIND WORDS</em>
       </h2>
 
       <div className="reviews-heading">
-  <p>A few words from the people who've stopped by.</p>
+  <p>a few words from the people who've stopped by</p>
 
   <div className="reviews-controls">
     <button
@@ -845,13 +852,13 @@ function AboutStorySection() {
     <header className="about-story-intro" aria-labelledby="about-title">
       <div className="about-story-intro-copy">
         <p className="kicker">THE PEOPLE BEHIND THE POUR</p>
-        <h1 id="about-title">A SLOW SIP<br /><em>IN A FAST WORLD.</em></h1>
-        <p>Founded by Maya Srinath and rooted in Bengaluru, drink maicha is an independent new-age tea and matcha hideaway on Castle Street. We make thoughtful drinks for everyday rituals — with a little room for the unexpected.</p>
+        <h1 id="about-title">A SLOW SIP<br /><em>IN A FAST WORLD</em></h1>
+        <p>we’re an independent new age specialty tea &amp; matcha hideaway located on castle st, ashok nagar in bengaluru, dedicated to good beverages and better afternoons. we’re doing some interesting things with tea &amp; matcha. whisking with intention, brewing teas with character, coffee made well and seriously playful flavours. some familiar, some unexpected (in the best way), and a few you’ll wish you’d tried sooner</p>
         <a className="story-scroll-link" href="#about-beat-pause">SCROLL TO MEET US <span aria-hidden="true">↓</span></a>
       </div>
       <figure className="about-mascot-card">
         <ResponsiveImage image={drinkImages.mascot} alt="The Drink Maicha mascot, with arms outstretched" sizes="(max-width: 760px) 72vw, (max-width: 1100px) 32vw, 30vw" loading="eager" />
-        <figcaption>YOUR LITTLE GUIDE TO THE GOOD STUFF</figcaption>
+        <figcaption>your little guide to the good stuff</figcaption>
       </figure>
     </header>
   )
@@ -861,45 +868,40 @@ const aboutStoryBeats = [
   {
     id: 'about-beat-pause',
     number: '01',
-    title: 'A PAUSE BETWEEN THE CHAOS.',
-    body: 'Matcha is more than a drink; it can be a slow sip in a fast world. We skip the complicated ceremony and keep the good part: whisk, sip, and let the day find its rhythm again.',
+    title: 'FLAVOURS & INGREDIENTS YOU’LL ONLY FIND HERE',
+    body: 'lychee and jasmine meet freshly whisked matcha. earl grey gets a chai twist. we play with familiar flavours to make drinks you’ll only find at drink maicha',
     image: drinkImages.cafeWindow,
     alt: 'The Drink Maicha café window on Castle Street',
-    note: 'First, take a breath.',
   },
   {
     id: 'about-beat-origin',
     number: '02',
-    title: 'THOUGHTFULLY SOURCED. PROPERLY WHISKED.',
-    body: 'Our matcha comes from Uji, Kyoto. We blend Yabukita for depth, Saemidori for sweetness and Okumidori for vivid colour and umami — a smooth, full-bodied cup with a lingering sweetness.',
+    title: 'CUSTOM YET MADE FOR EVERYBODY',
+    body: 'pick your sweetener and sweetness level — zero, low, medium or high. explore our vegan oat milk and dairy-free cloud foam options',
     image: drinkImages.origin,
     alt: 'Rows of tea plants on a green hillside',
-    note: 'Good things have a beginning.',
   },
   {
     id: 'about-beat-flavour',
     number: '03',
-    title: 'FAMILIAR, WITH A LITTLE TWIST.',
-    body: 'Jasmine milk tea and lychee meet freshly whisked matcha. Earl Grey brings its own tea character. We like a flavour that feels both new and easy to love.',
+    title: 'CUSTOMER FIRST',
+    body: 'how we look after you matters as much as what we pour. if you’re new to matcha or torn between two drinks, we’ll ask what you like and help you find your cup. whether you’re popping in or staying a while, we want you to feel at home here',
     image: drinkImages.handMatcha,
     alt: 'A hand holding fresh tea leaves',
-    note: 'Curiosity looks good on you.',
   },
   {
     id: 'about-beat-your-cup',
     number: '04',
-    title: 'YOUR CUP, YOUR CALL.',
-    body: 'Choose your sweetness, try oat milk, or add a cloud foam. Whether you know exactly what you want or need a little help deciding, we’ll make room for your kind of afternoon.',
-    image: drinkImages.interior4,
-    alt: 'Guests sharing a quiet moment in the café',
-    note: 'Make it yours.',
+    title: 'THOUGHTFULLY SOURCED, PROPERLY WHISKED',
+    body: 'we whisk every cup fresh, paying attention to texture, balance and the little details that make a good cup',
+    image: drinkImages.teaLeaves,
+    alt: 'Tea leaves growing in a lush garden',
   },
 ]
 
 function MascotStory() {
   const storyRef = useRef(null)
   const [activeStory, setActiveStory] = useState(aboutStoryBeats[0].id)
-  const activeBeat = aboutStoryBeats.find(({ id }) => id === activeStory) || aboutStoryBeats[0]
 
   useEffect(() => {
     if (!storyRef.current || !('IntersectionObserver' in window)) return undefined
@@ -918,10 +920,6 @@ function MascotStory() {
   return (
     <section className="mascot-story" id="about-story" ref={storyRef} aria-label="The Drink Maicha story">
       <div className="mascot-story-rail">
-        <div className="mascot-story-guide">
-          <ResponsiveImage image={drinkImages.mascot} alt="" sizes="(max-width: 760px) 96px, 24vw" />
-          <p aria-live="polite">{activeBeat.note}</p>
-        </div>
         <nav className="mascot-story-nav" aria-label="About story chapters">
           {aboutStoryBeats.map((beat) => (
             <a href={`#${beat.id}`} key={beat.id} aria-current={activeStory === beat.id ? 'step' : undefined}>
@@ -935,7 +933,7 @@ function MascotStory() {
           <article className="mascot-story-beat reveal" id={beat.id} key={beat.id}>
             <figure>
               <ResponsiveImage image={beat.image} alt={beat.alt} sizes="(max-width: 760px) 78vw, (max-width: 1100px) 38vw, 32vw" />
-              <figcaption>{beat.number} / A LITTLE MAICHA MOMENT</figcaption>
+              <figcaption>{beat.number} / a little maicha moment</figcaption>
             </figure>
             <div className="mascot-story-copy">
               <p className="kicker">CHAPTER {beat.number}</p>
@@ -956,19 +954,18 @@ function OriginSection() {
       <h2 className="origin-title reveal">OUR TEA, BY ORIGIN</h2>
       <div className="origin-layout">
         <div className="origin-copy reveal">
-          <p><strong>Matcha</strong><br />Our matcha is sourced from Uji, Kyoto and we blend Yabukita for depth, Saemidori for sweetness and Okumidori for vivid colour and umami. The result is smooth, full-bodied, with a lingering sweetness.</p>
-          <p><strong>Tea</strong><br />We source our tea from India and neighbouring China. Our whole-leaf Assam Earl Grey is made with 100% natural bergamot oil, jasmine green tea from Zhejiang, Anhui and Yunnan provinces in China and Oolong tea from a historic Darjeeling estate in the Himalayan foothills.</p>
+          <p><strong>Matcha</strong><br />our matcha is sourced from uji, kyoto and we blend yabukita for depth, saemidori for sweetness and okumidori for vivid colour and umami. the result is smooth, full-bodied, with a lingering sweetness</p>
+          <p><strong>Tea</strong><br />we source our tea from india and neighbouring china. our whole-leaf assam earl grey is made with 100% natural bergamot oil, jasmine green tea from zhejiang, anhui and yunnan provinces in china and oolong tea from a historic darjeeling estate in the himalayan foothills</p>
         </div>
         <figure className="origin-photo origin-photo-main reveal" data-parallax>
           <ResponsiveImage image={drinkImages.origin} alt="Tea plantation" sizes="(max-width: 600px) 44vw, (max-width: 1100px) 40vw, 25vw" />
-          <figcaption>Where it all starts, the tea slopes</figcaption>
+          <figcaption>where it all starts, the tea slopes</figcaption>
         </figure>
         <figure className="origin-photo origin-photo-hand reveal" data-parallax>
           <ResponsiveImage image={drinkImages.handMatcha} alt="Fresh tea leaves in hand" sizes="(max-width: 600px) 44vw, (max-width: 1100px) 40vw, 25vw" />
           <figcaption>handpicked &amp; stone-milled at source</figcaption>
         </figure>
       </div>
-      <p className="origin-close reveal">THOUGHTFULLY SOURCED. PROPERLY WHISKED. JUST HOW WE LIKE IT.</p>
     </section>
   )
 }
@@ -984,7 +981,7 @@ function SpaceSection() {
       </div>
       <div className="space-copy reveal">
         <h2>THE SPACE</h2>
-        <p>Room for solo dates, long conversations, spontaneous catch-ups and unfinished to-do lists, for focused work and creative breakthroughs over a second cup.</p>
+        <p>room for solo dates, long conversations, spontaneous catch-ups and unfinished to-do lists, for focused work and creative breakthroughs over a second cup</p>
       </div>
     </section>
   )
@@ -999,28 +996,25 @@ function WorkshopExperiencesSection() {
       number: "01",
       name: "THE MATCHA DISCOVERY BAR",
       duration: "10 MINUTES",
-      price: "₹800",
       image: drinkImages.workshop1,
       description:
-        "A welcoming introduction to matcha. Discover the whisking ritual, see it prepared fresh and enjoy a drink."
+        "a welcoming introduction to matcha. discover the whisking ritual, see it prepared fresh and enjoy a drink"
     },
     {
       number: "02",
       name: "THE MATCHA LAB",
       duration: "45 MINUTES",
-      price: "₹1,350",
       image: drinkImages.workshop2,
       description:
-        "Get hands-on with matcha preparation, explore flavour combinations and learn how to make your own cup."
+        "get hands-on with matcha preparation, explore flavour combinations and learn how to make your own cup"
     },
     {
       number: "03",
       name: "THE MATCHA MASTERCLASS",
       duration: "60–90 MINUTES",
-      price: "₹1,900",
       image: drinkImages.workshop3,
       description:
-        "Explore matcha origins, grades, tasting and preparation techniques in a deeper guided experience."
+        "explore matcha origins, grades, tasting and preparation techniques in a deeper guided experience"
     }
   ];
 
@@ -1028,8 +1022,8 @@ function WorkshopExperiencesSection() {
     <section className="workshop-experiences" id="workshop-experiences">
       <div className="workshop-experiences-heading">
         <p className="kicker">A LITTLE MORE THAN JUST A CUP</p>
-        <h2>LEARN IT.<br /><em>WHISK IT.</em></h2>
-        <p>Come curious. Leave with a little more matcha knowledge and a good experience to remember.</p>
+        <h2>LEARN IT<br /><em>WHISK IT</em></h2>
+        <p>come curious. leave with a little more matcha knowledge and a good experience to remember</p>
       </div>
 
       <div className="workshop-experience-grid">
@@ -1046,27 +1040,13 @@ function WorkshopExperiencesSection() {
               <p className="workshop-experience-description">
                 {workshop.description}
               </p>
-              <div className="workshop-experience-price">
-                <span>PRICE / PERSON</span>
-                <strong>{workshop.price}</strong>
-              </div>
             </div>
           </article>
         ))}
       </div>
 
-      <div className="workshop-experiences-includes">
-        <p>
-          <strong>YOUR EXPERIENCE INCLUDES</strong>
-          {" "}A facilitator, matcha and milk, selected flavours, one drink per participant, equipment, setup and basic cleanup.
-        </p>
-        <p className="workshop-experiences-note">
-          Additional drinks are ₹300 each. Optional extras can be discussed separately.
-        </p>
-      </div>
-
       <div className="workshop-experiences-cta">
-        <p>HAVE A DATE IN MIND? LET'S PLAN YOUR MATCHA MOMENT.</p>
+        <p>have a date in mind? let's plan your matcha moment</p>
         <a href={whatsappUrl} target="_blank" rel="noreferrer">
           ENQUIRE ON WHATSAPP 
         </a>
@@ -1080,16 +1060,16 @@ function CollaborationSection() {
     <section className="collaborate" id="collaborate">
       <div className="collab-heading reveal">
         <h2>DO<br /><em>MORE</em></h2>
-        <p>FOR YOUR BRAND WITH US</p>
+        <p>for your brand with us</p>
       </div>
       <div className="collab-list">
         <article className="collab-item reveal">
           <h3>A DRINK MADE TOGETHER</h3>
-          <p>Develop a limited-run drink for your brand, from the flavour to visible branding to how we serve it.</p>
+          <p>develop a limited-run drink for your brand, from the flavour to visible branding to how we serve it</p>
         </article>
         <article className="collab-item reveal">
           <h3>A LIVE MATCHA BAR</h3>
-          <p>Bring our whisking ritual to a launch, pop-up or team gathering. Guests can watch their drink being made or participate in making their own unique drink with a variety of custom drink maicha flavours.</p>
+          <p>bring our whisking ritual to a launch, pop-up or team gathering. guests can watch their drink being made or participate in making their own unique drink with a variety of custom drink maicha flavours</p>
         </article>
       </div>
       <div className="collab-photos">
@@ -1105,8 +1085,8 @@ function ExperienceIntro() {
   return (
     <section className="experience-intro">
       <p className="kicker">COME TOGETHER OVER A GOOD CUP</p>
-      <h1>MAKE A MOMENT<br /><em>OF IT.</em></h1>
-      <p>From a tasting at the café to a live matcha bar for your next gathering, explore ways to share a little drink maicha.</p>
+      <h1>MAKE A MOMENT<br /><em>OF IT</em></h1>
+      <p>from a tasting at the café to a live matcha bar for your next gathering, explore ways to share a little drink maicha</p>
       <a className="experience-jump" href="#enquire">TELL US WHAT YOU’RE PLANNING <span aria-hidden="true">↓</span></a>
     </section>
   )
@@ -1117,12 +1097,12 @@ function WorkshopFeature() {
     <section className="experience-workshop" aria-labelledby="experience-workshop-title">
       <div className="experience-workshop-copy">
         <p className="kicker">GATHER AT OUR SPACE</p>
-        <h2 id="experience-workshop-title">MAKE ROOM<br /><em>TO CREATE.</em></h2>
-        <p>Host a tasting, workshop or small community event at our Castle Street café. Tell us about your gathering and we’ll explore what works for you.</p>
+        <h2 id="experience-workshop-title">MAKE ROOM<br /><em>TO CREATE</em></h2>
+        <p>host a tasting, workshop or small community event at our castle street café. tell us about your gathering and we’ll explore what works for you</p>
       </div>
       <figure className="experience-workshop-photo">
         <ResponsiveImage image={drinkImages.workshopEvent} alt="Guests taking part in a creative workshop around a table" sizes="(max-width: 760px) 92vw, 46vw" />
-        <figcaption>WORKSHOPS / CASTLE STREET, BENGALURU</figcaption>
+        <figcaption>workshops / castle street, bengaluru</figcaption>
       </figure>
     </section>
   )
@@ -1148,7 +1128,7 @@ function EnquirySection() {
       <div className="enquiry-copy">
         <p className="kicker">LET’S MAKE SOMETHING GOOD</p>
         <h2 id="enquiry-title">HAVE AN<br /><em>IDEA?</em></h2>
-        <p>Tell us a little about your event, collaboration, or promotional idea.</p>
+        <p>tell us a little about your event, collaboration, or promotional idea</p>
         <a href="mailto:emailmaicha@gmail.com">emailmaicha@gmail.com</a>
       </div>
       <form className="enquiry-form" onSubmit={handleSubmit}>
@@ -1174,7 +1154,7 @@ function EnquirySection() {
           <textarea name="message" rows="4" required />
         </label>
         <button type="submit">OPEN EMAIL TO SEND <span aria-hidden="true"></span></button>
-        <p>This opens your email app with the message details. Nothing is submitted to a website.</p>
+        <p>this opens your email app with the message details. nothing is submitted to a website</p>
       </form>
     </section>
   )
@@ -1191,8 +1171,8 @@ function SiteFooter() {
       <div className="footer-main">
         <div className="footer-invite">
           <p className="footer-kicker">CASTLE STREET / BENGALURU</p>
-          <h2 className="footer-title reveal">TAKE A<br /><em>DETOUR.</em></h2>
-          <p className="footer-copy reveal">The best things are rarely on the straight path. Find our little corner, order something unexpected, and let the afternoon take it from there.</p>
+          <h2 className="footer-title reveal">TAKE A<br /><em>DETOUR</em></h2>
+          <p className="footer-copy reveal">the best things are rarely on the straight path. find our little corner, order something unexpected, and let the afternoon take it from there</p>
           <a className="footer-map-link" href="https://maps.app.goo.gl/TWHgutWCLyoWziK47?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Get directions to drink maicha in Google Maps">
             <span>GET DIRECTIONS</span><b aria-hidden="true"></b>
           </a>
