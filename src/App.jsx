@@ -20,6 +20,8 @@ const drinkImages = {
   coffee: 'page-03-04',
   logo: assetUrl('drink-maicha-logo.svg'),
   heroMascot: assetUrl('hero-mascot.png'),
+  aboutChapter1: assetUrl('about-chapter-01.jpeg'),
+  aboutChapter2: assetUrl('about-chapter-02.png'),
   mascot: 'mascot',
   cafeWindow: 'page-02-01',
   interior1: 'page-04-01',
@@ -663,7 +665,6 @@ function GalleryPage() {
 function HeroSection() {
   return (
     <section className="hero" id="top">
-      <BrushMark className="hero-brush-one" />
       <BrushMark className="hero-brush-two" />
       <div className="hero-logo"><img src={drinkImages.logo} alt="drink maicha" /></div>
       <h1 className="hero-title">
@@ -910,7 +911,7 @@ function AboutStorySection() {
         <a className="story-scroll-link" href="#about-beat-pause">SCROLL TO MEET US <span aria-hidden="true">↓</span></a>
       </div>
       <figure className="about-mascot-card">
-        <ResponsiveImage image={drinkImages.mascot} alt="The Drink Maicha mascot, with arms outstretched" sizes="(max-width: 760px) 72vw, (max-width: 1100px) 32vw, 30vw" loading="eager" />
+        <img src={drinkImages.heroMascot} alt="The Drink Maicha mascot, with arms outstretched" loading="eager" decoding="async" />
         <figcaption>your little guide to the good stuff</figcaption>
       </figure>
     </header>
@@ -923,32 +924,32 @@ const aboutStoryBeats = [
     number: '01',
     title: 'FLAVOURS & INGREDIENTS YOU’LL ONLY FIND HERE',
     body: 'lychee and jasmine meet freshly whisked matcha. earl grey gets a chai twist. we play with familiar flavours to make drinks you’ll only find at drink maicha',
-    image: drinkImages.cafeWindow,
-    alt: 'The Drink Maicha café window on Castle Street',
+    imageSrc: drinkImages.aboutChapter1,
+    alt: 'Tea tools set out for preparing a carefully whisked cup',
   },
   {
     id: 'about-beat-origin',
     number: '02',
     title: 'CUSTOM YET MADE FOR EVERYBODY',
     body: 'pick your sweetener and sweetness level — zero, low, medium or high. explore our vegan oat milk and dairy-free cloud foam options',
-    image: drinkImages.origin,
-    alt: 'Rows of tea plants on a green hillside',
+    imageSrc: drinkImages.aboutChapter2,
+    alt: 'Guests choosing drinks at the café counter',
   },
   {
     id: 'about-beat-flavour',
     number: '03',
     title: 'CUSTOMER FIRST',
     body: 'how we look after you matters as much as what we pour. if you’re new to matcha or torn between two drinks, we’ll ask what you like and help you find your cup. whether you’re popping in or staying a while, we want you to feel at home here',
-    image: drinkImages.handMatcha,
-    alt: 'A hand holding fresh tea leaves',
+    image: drinkImages.interior4,
+    alt: 'A guest enjoying a quiet moment in the café',
   },
   {
     id: 'about-beat-your-cup',
     number: '04',
     title: 'THOUGHTFULLY SOURCED, PROPERLY WHISKED',
     body: 'we whisk every cup fresh, paying attention to texture, balance and the little details that make a good cup',
-    image: drinkImages.interior4,
-    alt: 'Guests spending time together at the café',
+    image: drinkImages.workshop2,
+    alt: 'A matcha drink being carefully prepared during a workshop',
   },
 ]
 
@@ -985,7 +986,11 @@ function MascotStory() {
         {aboutStoryBeats.map((beat) => (
           <article className="mascot-story-beat reveal" id={beat.id} key={beat.id}>
             <figure>
-              <ResponsiveImage image={beat.image} alt={beat.alt} sizes="(max-width: 760px) 78vw, (max-width: 1100px) 38vw, 32vw" />
+              {beat.imageSrc ? (
+                <img src={beat.imageSrc} alt={beat.alt} loading="lazy" decoding="async" />
+              ) : (
+                <ResponsiveImage image={beat.image} alt={beat.alt} sizes="(max-width: 760px) 78vw, (max-width: 1100px) 38vw, 32vw" />
+              )}
               <figcaption>{beat.number} / a little maicha moment</figcaption>
             </figure>
             <div className="mascot-story-copy">

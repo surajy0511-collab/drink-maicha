@@ -72,7 +72,6 @@ img { display: block; max-width: 100%; }
 .hero-note { position:absolute; z-index:4; top:64vh; right:5vw; left:auto; color:var(--brown); font-size:clamp(1.15rem,1.7vw,1.7rem); line-height:1.05; text-align:right; transform:rotate(-3deg); }
 .hero-cup { position:absolute; z-index:3; width:min(32vw,450px); height:min(49vw,650px); object-fit:contain; right:12vw; top:2vh; filter:drop-shadow(18px 22px 20px rgba(77,36,17,.12)); }
 .brush-mark { position:absolute; display:block; background:var(--blue); opacity:.9; }
-.hero-brush-one { width:22vw; height:16px; right:-2vw; top:15vh; transform:rotate(-25deg); clip-path:polygon(0 28%,100% 0,94% 70%,4% 100%); }
 .hero-brush-two { width:8vw; height:20px; left:29vw; top:7vh; transform:rotate(9deg); opacity:.12; clip-path:polygon(0 20%,100% 0,92% 86%,5% 100%); }
 .scroll-cue { position:absolute; z-index:5; left:5vw; bottom:3vh; display:flex; align-items:center; gap:10px; color:var(--blue); text-decoration:none; text-transform:uppercase; font-family:var(--sans); font-size:10px; letter-spacing:.18em; }
 .scroll-cue i { width:58px; height:1px; background:var(--blue); position:relative; }
@@ -405,7 +404,6 @@ img { display: block; max-width: 100%; }
   .hero-title .word { margin-right:.14em; }
   .hero-note { top:min(62vh,500px); left:auto; right:20px; max-width:215px; font-size:1.15rem; text-align:right; }
   .hero-cup { width:270px; height:390px; right:-45px; top:105px; }
-  .hero-brush-one { width:160px; top:145px; }
   .about { grid-template-columns:1fr; min-height:auto; }
   .about-copy { padding:90px 22px 48px; }
   .about h2, .about h1.display { font-size:clamp(3.9rem,17.25vw,6rem); }
@@ -476,7 +474,6 @@ img { display: block; max-width: 100%; }
   .hero-tablet-break { display:block; }
   .hero-note { top:auto; right:auto; bottom:75px; left:16px; max-width:220px; font-size:1.15rem; text-align:left; }
   .hero-cup { width:clamp(270px,36vw,320px); height:min(42vw,370px); right:-30px; top:clamp(130px,18vh,150px); }
-  .hero-brush-one { width:20vw; }
   .about-copy { padding:85px 36px 45px; }
   .about h2, .about h1.display { font-size:clamp(4.5rem,10.5vw,6rem); }
   .about-body { max-width:680px; }
@@ -502,7 +499,6 @@ img { display: block; max-width: 100%; }
   .hero-title { left:16px; top:42%; bottom:auto; width:60%; font-size:clamp(2.1rem,9.75vw,3rem); line-height:.8; }
   .hero-note { top:auto; right:auto; bottom:75px; left:16px; max-width:190px; font-size:1.05rem; text-align:left; }
   .hero-cup { width:270px; height:350px; right:-75px; top:160px; }
-  .hero-brush-one { width:135px; right:-24px; top:135px; }
   .about-copy { padding:75px 20px 38px; }
   .about h2, .about h1.display { font-size:clamp(3.45rem,15.75vw,4.875rem); }
   .about-body p { font-size:1.2rem; }
@@ -1785,10 +1781,10 @@ img { display: block; max-width: 100%; }
 .hero-mascot {
   position:absolute;
   z-index:4;
-  top:22vh;
-  left:52vw;
-  right:auto;
-  width:clamp(72px,6.5vw,110px);
+  top:12vh;
+  right:clamp(96px,12vw,230px);
+  left:auto;
+  width:clamp(96px,9vw,160px);
   height:auto;
   pointer-events:none;
   filter:drop-shadow(6px 8px 8px rgba(43,52,146,.12));
@@ -1837,7 +1833,7 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 1100px) {
   .nav-logo { width:185px; }
-  .hero-mascot { top:clamp(54px,8vh,64px); left:62vw; right:auto; width:clamp(60px,8vw,82px); }
+  .hero-mascot { top:clamp(72px,12vh,110px); right:clamp(48px,10vw,110px); width:clamp(72px,11vw,120px); }
 }
 
 @media (max-width: 760px) {
@@ -1846,15 +1842,11 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 600px) {
   .nav-logo { width:170px; }
-  .hero-mascot { top:clamp(96px,10vh,104px); left:58vw; right:auto; width:clamp(44px,14vw,56px); }
+  .hero-mascot { top:clamp(96px,18vh,138px); right:clamp(42px,12vw,72px); width:clamp(58px,16vw,84px); }
   .origin-photo,
   .experience-workshop-photo { padding:7px; }
   .gallery-item { padding:6px; }
   .footer-photo { padding:8px; }
   .footer-photo-note { right:8px; bottom:8px; left:8px; }
   .footer-title { font-size:clamp(3rem,12.75vw,4.65rem); }
-}
-
-@media (max-width: 360px) {
-  .hero-mascot { left:50vw; }
 }
