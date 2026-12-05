@@ -31,7 +31,7 @@ const drinkImages = {
   interior8: 'page-06-07',
   origin: 'page-05-06',
   handMatcha: 'page-05-05',
-  teaLeaves: 'page-06-03',
+  teaField: 'tea-field',
   workshop1: 'page-07-05',
   workshop2: 'page-07-02',
   workshop3: 'page-07-04',
@@ -58,6 +58,7 @@ const imageDimensions = {
   'page-07-03': [472, 556],
   'page-07-04': [543, 724],
   'page-07-05': [1286, 1714],
+  'tea-field': [1280, 1707],
   mascot: [768, 768],
 }
 const imageWidths = [320, 480, 640, 800, 960, 1280]
@@ -86,16 +87,30 @@ function ResponsiveImage({ image, alt, sizes = '100vw', loading = 'lazy', fetchP
 }
 
 const matchaBlends = [
-  { value: 'signature', label: 'Signature Matcha', note: 'jasmine milk tea + lychee', color: '#81964d', accent: '#c4d083' },
-  { value: 'latte', label: 'Matcha Latte', note: 'fresh matcha + milk', color: '#91aa65', accent: '#e4dfb8' },
-  { value: 'guiltea', label: 'Guiltea Pleasure', note: 'vanilla bean + white chocolate milk', color: '#a49554', accent: '#ead69a' },
-  { value: 'nine-to-five', label: '9-to-5', note: 'earl grey + matcha', color: '#657c43', accent: '#bdc582' },
-  { value: 'date-night', label: 'Date Night', note: 'jasmine milk tea + matcha', color: '#91a85b', accent: '#d8d89a' },
-  { value: 'strawberry', label: 'Strawberry Matcha', note: 'strawberry milk + matcha', color: '#a27d67', accent: '#e4b7a5' },
-  { value: 'dnd', label: 'DND', note: 'matcha + water over ice', color: '#527338', accent: '#98b269' },
-  { value: 'coast-is-clear', label: 'Coast Is Clear', note: 'matcha + coconut water', color: '#67917b', accent: '#bfd8bb' },
+  { value: 'signature', label: 'Signature Matcha', note: 'jasmine milk tea + lychee', description: 'jasmine milk tea, lychee + matcha. not to pick favourites, but…', color: '#81964d', accent: '#c4d083' },
+  { value: 'latte', label: 'Matcha Latte', note: 'fresh matcha + milk', description: 'fresh matcha + milk. no plot twists. just really good matcha', color: '#91aa65', accent: '#e4dfb8' },
+  { value: 'guiltea', label: 'Guiltea Pleasure', note: 'vanilla bean + white chocolate milk', description: 'vanilla bean, white chocolate milk + matcha. zero regrets, obviously', color: '#a49554', accent: '#ead69a' },
+  { value: 'nine-to-five', label: '9-to-5', note: 'earl grey + matcha', description: 'earl grey, milk + matcha. full-bodied, fragrant and doing the most', color: '#657c43', accent: '#bdc582' },
+  { value: 'date-night', label: 'Date Night', note: 'jasmine milk tea + matcha', description: 'jasmine milk tea + matcha. smooth, fragrant and easy to fall for', color: '#91a85b', accent: '#d8d89a' },
+  { value: 'strawberry', label: 'Strawberry Matcha', note: 'strawberry milk + matcha', description: 'strawberry, milk + matcha. looks sweet. has layers', color: '#a27d67', accent: '#e4b7a5' },
+  { value: 'dnd', label: 'DND', note: 'matcha + water over ice', description: 'matcha + water over ice. no milk. no nonsense. dnd', color: '#527338', accent: '#98b269' },
+  { value: 'coast-is-clear', label: 'Coast Is Clear', note: 'matcha + coconut water', description: 'matcha + coconut water. hydrated, caffeinated, and currently unavailable', color: '#67917b', accent: '#bfd8bb' },
 ]
-const recommendationQuestions = [
+const teaBlends = [
+  { value: 'oolong-brew', label: 'Oolong Brew', note: 'aromatic, toasty + roasted', description: 'aromatic, toasty, roasted. pro tip: add salted praline cloud foam' },
+  { value: 'jasmine-brew', label: 'Jasmine Brew', note: 'light + floral', description: 'delicate jasmine tea — light, floral finish. pro tip: add cheese cloud foam for zero regrets' },
+  { value: 'earl-grey-brew', label: 'Earl Grey Brew', note: 'fragrant, bright + flavourful', description: 'fragrant earl grey, bright + flavourful. pro tip: finish off with a cloud foam' },
+  { value: 'jasmine-limeade', label: 'Jasmine Limeade', note: 'tart, floral + refreshing', description: 'jasmine tea + fresh lime. tart, floral + dangerously refreshing' },
+  { value: 'mixed-signals', label: 'Mixed Signals', note: 'chai, earl grey + creamy milk', description: 'chai meets earl grey + creamy milk. hot, confusing, delicious' },
+]
+const drinkTypeQuestion = {
+  title: 'What are you in the mood for?',
+  answers: [
+    { value: 'matcha', label: 'Matcha', note: 'whisked, creamy or flavour-forward' },
+    { value: 'tea', label: 'Straight tea', note: 'brewed, bright or beautifully aromatic' },
+  ],
+}
+const matchaRecommendationQuestions = [
   {
     title: 'What kind of flavour feels like you?',
     answers: [
@@ -127,17 +142,49 @@ const recommendationQuestions = [
   },
 ]
 
-function getMatchaRecommendation(answers) {
-  const scores = Object.fromEntries(matchaBlends.map(({ value }) => [value, 0]))
+const teaRecommendationQuestions = [
+  {
+    title: 'What kind of flavour sounds right?',
+    answers: [
+      { label: 'Light & floral', note: 'delicate, with a fragrant finish', scores: { 'jasmine-brew': 2, 'jasmine-limeade': 1 } },
+      { label: 'Tart & refreshing', note: 'a bright citrus lift', scores: { 'jasmine-limeade': 3 } },
+      { label: 'Fragrant & bright', note: 'a little depth, without the heaviness', scores: { 'earl-grey-brew': 3, 'jasmine-brew': 1 } },
+      { label: 'Toasty & roasted', note: 'aromatic, with a deeper finish', scores: { 'oolong-brew': 3 } },
+      { label: 'Creamy & spiced', note: 'chai meets earl grey', scores: { 'mixed-signals': 3 } },
+    ],
+  },
+  {
+    title: 'How do you want your cup to feel?',
+    answers: [
+      { label: 'Easy & delicate', note: 'light, floral and uncomplicated', scores: { 'jasmine-brew': 2, 'jasmine-limeade': 1 } },
+      { label: 'Bright & lively', note: 'fresh citrus and floral notes', scores: { 'jasmine-limeade': 2, 'earl-grey-brew': 1 } },
+      { label: 'Full of character', note: 'fragrant, aromatic and layered', scores: { 'earl-grey-brew': 2, 'oolong-brew': 1 } },
+      { label: 'Warm & comforting', note: 'creamy, spiced and a little unexpected', scores: { 'mixed-signals': 2 } },
+      { label: 'Slow & toasty', note: 'a roasted tea to linger over', scores: { 'oolong-brew': 2, 'jasmine-brew': 1 } },
+    ],
+  },
+  {
+    title: 'Anything extra?',
+    answers: [
+      { label: 'Keep it simple', note: 'let the tea do its thing', scores: { 'oolong-brew': 1, 'jasmine-brew': 1, 'earl-grey-brew': 1 } },
+      { label: 'A little cloud foam', note: 'something soft on top', scores: { 'oolong-brew': 2, 'jasmine-brew': 1, 'earl-grey-brew': 2 } },
+      { label: 'A fresh citrus lift', note: 'tart, floral and refreshing', scores: { 'jasmine-limeade': 3 } },
+      { label: 'Creamy chai notes', note: 'bold, warm and layered', scores: { 'mixed-signals': 3 } },
+    ],
+  },
+]
+
+function getDrinkRecommendation(answers, drinks) {
+  const scores = Object.fromEntries(drinks.map(({ value }) => [value, 0]))
 
   answers.forEach((answer) => {
-    Object.entries(answer.scores).forEach(([blend, score]) => {
-      scores[blend] += score
+    Object.entries(answer.scores).forEach(([drink, score]) => {
+      scores[drink] += score
     })
   })
 
-  return matchaBlends.reduce((best, blend) =>
-    scores[blend.value] > scores[best.value] ? blend : best
+  return drinks.reduce((best, drink) =>
+    scores[drink.value] > scores[best.value] ? drink : best
   )
 }
 const matchaTemperatures = [
@@ -178,7 +225,7 @@ function Navigation({ page }) {
     { page: 'home', label: 'Home', href: siteUrls.home },
     { page: 'experiences', label: 'Experiences & Promotions', href: siteUrls.experiences },
     { page: 'game', label: 'Whisk Up Your Own', href: siteUrls.game },
-    { page: 'recommendation', label: 'Find Your Matcha', href: siteUrls.recommendation },
+    { page: 'recommendation', label: 'Find Your Pour', href: siteUrls.recommendation },
     { page: 'gallery', label: 'Gallery', href: siteUrls.gallery },
     { page: 'about', label: 'About Us', href: siteUrls.about },
   ]
@@ -480,11 +527,15 @@ function MatchaRecommendationPage() {
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState([])
   const [result, setResult] = useState(null)
-  const question = recommendationQuestions[step]
+  const questions = [
+    drinkTypeQuestion,
+    ...(answers[0]?.value === 'tea' ? teaRecommendationQuestions : matchaRecommendationQuestions),
+  ]
+  const question = questions[step]
 
   const chooseAnswer = (answer) => {
     setAnswers((current) => {
-      const next = [...current]
+      const next = current.slice(0, step)
       next[step] = answer
       return next
     })
@@ -493,11 +544,13 @@ function MatchaRecommendationPage() {
 
   const continueQuiz = () => {
     if (!answers[step]) return
-    if (step < recommendationQuestions.length - 1) {
+    if (step < questions.length - 1) {
       setStep((current) => current + 1)
       return
     }
-    setResult(getMatchaRecommendation(answers))
+    const category = answers[0].value
+    const drinks = category === 'tea' ? teaBlends : matchaBlends
+    setResult({ ...getDrinkRecommendation(answers.slice(1), drinks), category })
   }
 
   const startAgain = () => {
@@ -509,18 +562,18 @@ function MatchaRecommendationPage() {
   return (
     <>
       <header className="recommendation-intro">
-        <p className="kicker">THREE QUESTIONS / ONE VERY GOOD CUP</p>
-        <h1>FIND YOUR<br /><em>MATCHA</em></h1>
-        <p>a little about your mood, a little about your flavour moodboard — then a matcha from our menu that feels like you</p>
+        <p className="kicker">FOUR QUESTIONS / ONE VERY GOOD CUP</p>
+        <h1>FIND YOUR<br /><em>POUR</em></h1>
+        <p>a little about your mood, a little about your flavour moodboard — then a matcha or straight tea from our menu that feels like you</p>
       </header>
-      <section className="matcha-quiz" aria-label="Matcha recommendation quiz">
+      <section className="matcha-quiz" aria-label="Drink recommendation quiz">
         <div className="quiz-card">
           {!result ? (
             <>
               <div className="quiz-progress">
-                <span>QUESTION {String(step + 1).padStart(2, '0')} / 03</span>
-                <div role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={3} aria-valuenow={step + 1}>
-                  <span style={{ width: `${((step + 1) / recommendationQuestions.length) * 100}%` }} />
+                <span>QUESTION {String(step + 1).padStart(2, '0')} / {String(questions.length).padStart(2, '0')}</span>
+                <div role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={step + 1}>
+                  <span style={{ width: `${((step + 1) / questions.length) * 100}%` }} />
                 </div>
               </div>
               <p className="quiz-kicker">A QUICK LITTLE CHECK-IN</p>
@@ -546,18 +599,22 @@ function MatchaRecommendationPage() {
               <div className="quiz-actions">
                 <button className="quiz-back" type="button" onClick={() => setStep((current) => current - 1)} disabled={step === 0}>BACK</button>
                 <button className="quiz-next" type="button" onClick={continueQuiz} disabled={!answers[step]}>
-                  {step === recommendationQuestions.length - 1 ? 'REVEAL MY MATCH' : 'NEXT QUESTION'} <span aria-hidden="true">→</span>
+                  {step === questions.length - 1 ? 'REVEAL MY MATCH' : 'NEXT QUESTION'} <span aria-hidden="true">→</span>
                 </button>
               </div>
             </>
           ) : (
             <div className="quiz-result" aria-live="polite">
-              <p className="quiz-kicker">YOUR MATCHA MATCH IS</p>
+              <p className="quiz-kicker">YOUR {result.category === 'tea' ? 'TEA' : 'MATCHA'} MATCH IS</p>
               <h2>{result.label}</h2>
-              <p className="quiz-result-note">{result.note}</p>
-              <p>picked from the drinks and flavour notes already on our menu — made to match the answers you chose</p>
+              <p className="quiz-result-note">{result.description}</p>
               <div className="quiz-result-actions">
-                <a className="quiz-next" href={`${siteUrls.game}?blend=${encodeURIComponent(result.value)}`}>WHISK THIS BLEND <span aria-hidden="true"></span></a>
+                <a
+                  className="quiz-next"
+                  href={result.category === 'tea' ? `${siteUrls.home}#pour` : `${siteUrls.game}?blend=${encodeURIComponent(result.value)}`}
+                >
+                  {result.category === 'tea' ? 'BACK TO THE MENU' : 'WHISK THIS BLEND'} <span aria-hidden="true"></span>
+                </a>
                 <button className="quiz-back" type="button" onClick={startAgain}>TRY AGAIN</button>
               </div>
             </div>
@@ -576,6 +633,7 @@ function GalleryPage() {
     { image: drinkImages.interior3, alt: 'A warm, sunlit café seating nook', caption: 'Find your corner' },
     { image: drinkImages.interior4, alt: 'Guests spending time together in the café', caption: 'Good company, no rush' },
     { image: drinkImages.interior6, alt: 'A guest working at a café table with matcha', caption: 'A pause between plans' },
+    { image: drinkImages.teaField, alt: 'Rows of tea plants on a hillside', caption: 'Where the leaves begin' },
     { image: drinkImages.workshop2, alt: 'Fresh matcha being prepared at a workshop', caption: 'The whisking ritual' },
     { image: drinkImages.workshopEvent, alt: 'Guests sharing a creative café workshop', caption: 'Made together' },
     { image: drinkImages.workshop3, alt: 'Guests taking part in a hands-on matcha workshop', caption: 'A table full of ideas' },
@@ -894,8 +952,8 @@ const aboutStoryBeats = [
     number: '04',
     title: 'THOUGHTFULLY SOURCED, PROPERLY WHISKED',
     body: 'we whisk every cup fresh, paying attention to texture, balance and the little details that make a good cup',
-    image: drinkImages.teaLeaves,
-    alt: 'Tea leaves growing in a lush garden',
+    image: drinkImages.interior4,
+    alt: 'Guests spending time together at the café',
   },
 ]
 
