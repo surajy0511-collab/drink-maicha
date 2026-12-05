@@ -19,6 +19,7 @@ const drinkImages = {
   tea: 'page-03-03',
   coffee: 'page-03-04',
   logo: assetUrl('drink-maicha-logo.svg'),
+  heroMascot: assetUrl('hero-mascot.png'),
   mascot: 'mascot',
   cafeWindow: 'page-02-01',
   interior1: 'page-04-01',
@@ -682,13 +683,7 @@ function HeroSection() {
         fetchPriority="high"
         data-parallax
       />
-      <ResponsiveImage
-        image={drinkImages.mascot}
-        className="hero-mascot"
-        alt="Drink Maicha mascot mark"
-        sizes="(max-width: 600px) 54px, (max-width: 1100px) 66px, 80px"
-        loading="eager"
-      />
+      <img className="hero-mascot" src={drinkImages.heroMascot} alt="Drink Maicha mascot" loading="eager" decoding="async" />
       <a className="scroll-cue" href="#pour"><span>scroll</span><i /></a>
     </section>
   )
