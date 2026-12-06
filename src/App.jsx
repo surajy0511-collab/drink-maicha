@@ -40,6 +40,11 @@ const drinkImages = {
   workshop3: 'page-07-04',
   workshopEvent: 'page-07-03',
   collab: 'page-07-02',
+  workshopDiscovery: assetUrl('workshop-discovery.jpg'),
+  workshopLab: assetUrl('workshop-lab.jpg'),
+  workshopMasterclass: assetUrl('workshop-masterclass.jpg'),
+  collabMatcha: assetUrl('collab-matcha.jpg'),
+  collabJasmineLimeade: assetUrl('collab-jasmine-limeade.jpg'),
 }
 
 const imageDimensions = {
@@ -1054,7 +1059,8 @@ function WorkshopExperiencesSection() {
       number: "01",
       name: "THE MATCHA DISCOVERY BAR",
       duration: "10 MINUTES",
-      image: drinkImages.workshop1,
+      image: drinkImages.workshopDiscovery,
+      alt: "Guests exploring matcha and making their own drinks",
       description:
         "a welcoming introduction to matcha. discover the whisking ritual, see it prepared fresh and enjoy a drink"
     },
@@ -1062,7 +1068,8 @@ function WorkshopExperiencesSection() {
       number: "02",
       name: "THE MATCHA LAB",
       duration: "45 MINUTES",
-      image: drinkImages.workshop2,
+      image: drinkImages.workshopLab,
+      alt: "A hand whisking matcha in a bowl during the Matcha Lab",
       description:
         "get hands-on with matcha preparation, explore flavour combinations and learn how to make your own cup"
     },
@@ -1070,7 +1077,8 @@ function WorkshopExperiencesSection() {
       number: "03",
       name: "THE MATCHA MASTERCLASS",
       duration: "60–90 MINUTES",
-      image: drinkImages.workshop3,
+      image: drinkImages.workshopMasterclass,
+      alt: "Participants learning to whisk matcha together",
       description:
         "explore matcha origins, grades, tasting and preparation techniques in a deeper guided experience"
     }
@@ -1088,7 +1096,7 @@ function WorkshopExperiencesSection() {
         {workshops.map((workshop) => (
           <article className="workshop-experience-card" key={workshop.number}>
             <div className="workshop-experience-image">
-              <ResponsiveImage image={workshop.image} alt={workshop.name} className={`workshop-card-image workshop-card-image-${workshop.number}`} sizes="(max-width: 600px) 92vw, (max-width: 900px) 44vw, 30vw" />
+              <img src={workshop.image} alt={workshop.alt} className={`workshop-card-image workshop-card-image-${workshop.number}`} loading="lazy" decoding="async" />
               <span>{workshop.number} / 03</span>
             </div>
 
@@ -1115,25 +1123,39 @@ function WorkshopExperiencesSection() {
 
 function CollaborationSection() {
   return (
-    <section className="collaborate" id="collaborate">
+    <section className="collaborate" id="collaborate" aria-labelledby="collab-title">
       <div className="collab-heading reveal">
-        <h2>DO<br /><em>MORE</em></h2>
-        <p>for your brand with us</p>
+        <p className="kicker">BRAND COLLABS / BENGALURU</p>
+        <h2 id="collab-title">DO<br /><em>MORE</em></h2>
+        <p className="collab-heading-note">good ideas taste better together</p>
+        <img className="collab-wordmark" src={drinkImages.logo} alt="Drink Maicha" />
       </div>
       <div className="collab-list">
         <article className="collab-item reveal">
+          <p className="collab-item-label">01 / FLAVOUR + BRAND</p>
           <h3>A DRINK MADE TOGETHER</h3>
           <p>develop a limited-run drink for your brand, from the flavour to visible branding to how we serve it</p>
         </article>
         <article className="collab-item reveal">
+          <p className="collab-item-label">02 / LIVE EXPERIENCE</p>
           <h3>A LIVE MATCHA BAR</h3>
           <p>bring our whisking ritual to a launch, pop-up or team gathering. guests can watch their drink being made or participate in making their own unique drink with a variety of custom drink maicha flavours</p>
         </article>
       </div>
-      <div className="collab-photos">
-        <figure className="collab-photo-a reveal"><ResponsiveImage image={drinkImages.workshop1} alt="A drink maicha collaboration workshop" sizes="(max-width: 1100px) 32vw, 20vw" /></figure>
-        <figure className="collab-photo-b reveal"><ResponsiveImage image={drinkImages.workshop2} alt="Custom drink branding" sizes="(max-width: 1100px) 32vw, 20vw" /></figure>
-        <figure className="collab-photo-c reveal"><ResponsiveImage image={drinkImages.workshop3} alt="Community workshop" sizes="(max-width: 1100px) 30vw, 18vw" /></figure>
+      <div className="collab-visual">
+        <figure className="collab-live-photo reveal">
+          <ResponsiveImage image={drinkImages.collab} alt="Fresh matcha being poured at a live bar" sizes="(max-width: 760px) 40vw, (max-width: 1100px) 28vw, 25vw" />
+          <figcaption>LIVE MATCHA / ON THE POUR</figcaption>
+        </figure>
+        <figure className="collab-drink-shot collab-drink-matcha reveal">
+          <img src={drinkImages.collabMatcha} alt="A layered matcha drink concept for a brand collaboration" loading="lazy" decoding="async" />
+          <figcaption>MATCHA / YOUR WAY</figcaption>
+        </figure>
+        <figure className="collab-drink-shot collab-drink-jasmine reveal">
+          <img src={drinkImages.collabJasmineLimeade} alt="A jasmine limeade flavour concept for a brand collaboration" loading="lazy" decoding="async" />
+          <figcaption>JASMINE LIMEAID</figcaption>
+        </figure>
+        <span className="collab-stamp" aria-hidden="true">YOUR IDEA <b>×</b> OUR WHISK</span>
       </div>
     </section>
   )
