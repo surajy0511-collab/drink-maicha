@@ -45,6 +45,11 @@ const drinkImages = {
   workshopMasterclass: assetUrl('workshop-masterclass.jpg'),
   collabMatcha: assetUrl('collab-matcha.jpg'),
   collabJasmineLimeade: assetUrl('collab-jasmine-limeade.jpg'),
+  replacementMatcha: assetUrl('replacement-matcha-your-way.png'),
+  replacementLiveMatcha: assetUrl('replacement-live-matcha.png'),
+  replacementIdea: assetUrl('replacement-your-idea.png'),
+  replacementCustomer: assetUrl('replacement-customer-first.png'),
+  replacementWhisked: assetUrl('replacement-whisked.png'),
 }
 
 const imageDimensions = {
@@ -111,11 +116,25 @@ const teaBlends = [
   { value: 'jasmine-limeade', label: 'Jasmine Limeade', note: 'tart, floral + refreshing', description: 'jasmine tea + fresh lime. tart, floral + dangerously refreshing' },
   { value: 'mixed-signals', label: 'Mixed Signals', note: 'chai, earl grey + creamy milk', description: 'chai meets earl grey + creamy milk. hot, confusing, delicious' },
 ]
+const coffeeBlends = [
+  { value: 'coffee', label: 'Coffee', note: 'balanced + carefully brewed', description: 'coffee made with care. balanced, rich and just right for the moment' },
+]
+const coffeeRecommendationQuestions = [
+  {
+    title: 'How do you take your coffee?',
+    answers: [
+      { label: 'Simple & classic', note: 'clean and balanced', scores: { coffee: 3 } },
+      { label: 'Milk & mellow', note: 'soft and creamy', scores: { coffee: 2 } },
+      { label: 'Strong & direct', note: 'bold and full-bodied', scores: { coffee: 3 } },
+    ],
+  },
+]
 const drinkTypeQuestion = {
   title: 'What are you in the mood for?',
   answers: [
     { value: 'matcha', label: 'Matcha', note: 'whisked, creamy or flavour-forward' },
     { value: 'tea', label: 'Straight tea', note: 'brewed, bright or beautifully aromatic' },
+    { value: 'coffee', label: 'Coffee', note: 'balanced, rich or beautifully made' },
   ],
 }
 const matchaRecommendationQuestions = [
@@ -231,11 +250,11 @@ function Navigation({ page }) {
 
   const links = [
     { page: 'home', label: 'Home', href: siteUrls.home },
-    { page: 'experiences', label: 'Experiences & Promotions', href: siteUrls.experiences },
+    { page: 'about', label: 'About Us', href: siteUrls.about },
+    { page: 'gallery', label: 'Gallery', href: siteUrls.gallery },
     { page: 'game', label: 'Whisk Up Your Own', href: siteUrls.game },
     { page: 'recommendation', label: 'Find Your Pour', href: siteUrls.recommendation },
-    { page: 'gallery', label: 'Gallery', href: siteUrls.gallery },
-    { page: 'about', label: 'About Us', href: siteUrls.about },
+    { page: 'experiences', label: 'Workshops & Experiences', href: siteUrls.experiences },
   ]
 
   return (
@@ -360,6 +379,17 @@ function MatchaMixer() {
     'your sweetness and extras are in. give the drink a quick stir',
     foam ? `finish with your selected ${foam.label}` : 'the drink is stirred. finish your cup',
   ]
+  const renderAddOnOption = (option) => (
+    <button
+      className={`mix-option ${recipe.addOns.includes(option.value) ? 'is-selected' : ''}`}
+      type="button"
+      aria-pressed={recipe.addOns.includes(option.value)}
+      key={option.value}
+      onClick={() => toggleAddOn(option.value)}
+    >
+      {option.label}
+    </button>
+  )
 
   return (
     <section className="matcha-game" id="mix" aria-labelledby="matcha-game-title">
@@ -425,13 +455,16 @@ function MatchaMixer() {
           </fieldset>
 
           <fieldset className="mix-choice mix-choice-addons">
-            <legend><span>04</span> CLOUD FOAM + ADD-ONS</legend>
+            <legend><span>04</span> CLOUD FOAMS</legend>
             <div className="mix-choice-options">
-              {matchaAddOns.map((option) => (
-                <button className={`mix-option ${recipe.addOns.includes(option.value) ? 'is-selected' : ''}`} type="button" aria-pressed={recipe.addOns.includes(option.value)} key={option.value} onClick={() => toggleAddOn(option.value)}>
-                  {option.label}
-                </button>
-              ))}
+              {matchaAddOns.filter(({ kind }) => kind === 'foam').map(renderAddOnOption)}
+            </div>
+          </fieldset>
+
+          <fieldset className="mix-choice mix-choice-addons">
+            <legend><span>05</span> ADD ONS</legend>
+            <div className="mix-choice-options">
+              {matchaAddOns.filter(({ kind }) => kind !== 'foam').map(renderAddOnOption)}
             </div>
             <p className="mix-addon-hint">pick as many as you like, or keep it simple</p>
           </fieldset>
@@ -537,7 +570,11 @@ function MatchaRecommendationPage() {
   const [result, setResult] = useState(null)
   const questions = [
     drinkTypeQuestion,
-    ...(answers[0]?.value === 'tea' ? teaRecommendationQuestions : matchaRecommendationQuestions),
+    ...(answers[0]?.value === 'tea'
+      ? teaRecommendationQuestions
+      : answers[0]?.value === 'coffee'
+        ? coffeeRecommendationQuestions
+        : matchaRecommendationQuestions),
   ]
   const question = questions[step]
 
@@ -557,7 +594,11 @@ function MatchaRecommendationPage() {
       return
     }
     const category = answers[0].value
-    const drinks = category === 'tea' ? teaBlends : matchaBlends
+    const drinks = category === 'tea'
+      ? teaBlends
+      : category === 'coffee'
+        ? coffeeBlends
+        : matchaBlends
     setResult({ ...getDrinkRecommendation(answers.slice(1), drinks), category })
   }
 
@@ -613,15 +654,15 @@ function MatchaRecommendationPage() {
             </>
           ) : (
             <div className="quiz-result" aria-live="polite">
-              <p className="quiz-kicker">YOUR {result.category === 'tea' ? 'TEA' : 'MATCHA'} MATCH IS</p>
+              <p className="quiz-kicker">YOUR {result.category.toUpperCase()} MATCH IS</p>
               <h2>{result.label}</h2>
               <p className="quiz-result-note">{result.description}</p>
               <div className="quiz-result-actions">
                 <a
                   className="quiz-next"
-                  href={result.category === 'tea' ? `${siteUrls.home}#pour` : `${siteUrls.game}?blend=${encodeURIComponent(result.value)}`}
+                  href={result.category === 'matcha' ? `${siteUrls.game}?blend=${encodeURIComponent(result.value)}` : `${siteUrls.home}#pour`}
                 >
-                  {result.category === 'tea' ? 'BACK TO THE MENU' : 'WHISK THIS BLEND'} <span aria-hidden="true"></span>
+                  {result.category === 'matcha' ? 'WHISK THIS BLEND' : 'BACK TO THE MENU'} <span aria-hidden="true"></span>
                 </a>
                 <button className="quiz-back" type="button" onClick={startAgain}>TRY AGAIN</button>
               </div>
@@ -636,16 +677,18 @@ function MatchaRecommendationPage() {
 
 function GalleryPage() {
   const moments = [
-    { image: drinkImages.interior1, alt: 'The entrance to the drink maicha café', caption: 'A little place on Castle Street' },
+    { image: drinkImages.cafeWindow, alt: 'The drink maicha café entrance', caption: 'A little place on Castle Street' },
+    { image: drinkImages.interior1, alt: 'The entrance and seating at the café', caption: 'Come as you are' },
     { image: drinkImages.interior2, alt: 'The café counter and seating area', caption: 'Room for one more cup' },
-    { image: drinkImages.interior3, alt: 'A warm, sunlit café seating nook', caption: 'Find your corner' },
-    { image: drinkImages.interior4, alt: 'Guests spending time together in the café', caption: 'Good company, no rush' },
-    { image: drinkImages.interior6, alt: 'A guest working at a café table with matcha', caption: 'A pause between plans' },
-    { image: drinkImages.teaField, alt: 'Rows of tea plants on a hillside', caption: 'Where the leaves begin' },
-    { image: drinkImages.workshop2, alt: 'Fresh matcha being prepared at a workshop', caption: 'The whisking ritual' },
-    { image: drinkImages.workshopEvent, alt: 'Guests sharing a creative café workshop', caption: 'Made together' },
-    { image: drinkImages.workshop3, alt: 'Guests taking part in a hands-on matcha workshop', caption: 'A table full of ideas' },
-    { image: drinkImages.workshop1, alt: 'A matcha experience shared outdoors', caption: 'A little maicha, wherever the day goes' },
+    { image: drinkImages.interior3, alt: 'A warm café seating nook', caption: 'Find your corner' },
+    { image: drinkImages.interior4, alt: 'Guests spending time in the café', caption: 'Good company, no rush' },
+    { image: drinkImages.interior5, alt: 'The drink maicha café interior', caption: 'Stay for a second cup' },
+    { image: drinkImages.interior6, alt: 'A quiet café table', caption: 'A pause between plans' },
+    { image: drinkImages.interior7, alt: 'The café counter', caption: 'Made fresh, made for you' },
+    { image: drinkImages.interior8, alt: 'A sunlit café interior', caption: 'Long afternoons, little rituals' },
+    { image: drinkImages.workshop2, alt: 'A matcha workshop at the café', caption: 'The whisking ritual' },
+    { image: drinkImages.workshopEvent, alt: 'Guests sharing a café workshop', caption: 'Made together' },
+    { image: drinkImages.workshop3, alt: 'A hands-on matcha workshop', caption: 'A table full of ideas' },
   ]
 
   return (
@@ -673,11 +716,9 @@ function HeroSection() {
       <BrushMark className="hero-brush-two" />
       <div className="hero-logo"><img src={drinkImages.logo} alt="drink maicha" /></div>
       <h1 className="hero-title">
-        <span className="word">NEW</span><span className="word">AGE</span><span className="word">TEA</span>
-        <br className="hero-tablet-break" />
-        <span className="word amp">&amp;</span><span className="word">SPECIALTY</span>
-        <br className="hero-tablet-break" />
-        <span className="word">BEVERAGES</span>
+        <span className="word">NEW AGE</span><br />
+        <span className="word">TEA &amp;</span><br />
+        <span className="word">SPECIALTY BEVERAGES</span>
       </h1>
       <p className="hero-note">made for the curious,<br />the spontaneous &amp; anyone<br />craving something different</p>
       <ResponsiveImage
@@ -856,7 +897,7 @@ const moveReview = (direction) => {
     <section className="customer-reviews" aria-labelledby="customer-reviews-title">
       <p className="kicker">A LITTLE LOVE FROM OUR COMMUNITY</p>
       <h2 id="customer-reviews-title">
-        GOOD CUPS, THEN<br />
+        GOOD CUPS,<br />
         <em>KIND WORDS</em>
       </h2>
 
@@ -912,7 +953,7 @@ function AboutStorySection() {
       <div className="about-story-intro-copy">
         <p className="kicker">THE PEOPLE BEHIND THE POUR</p>
         <h1 id="about-title">A SLOW SIP<br /><em>IN A FAST WORLD</em></h1>
-        <p>we’re an independent new age specialty tea &amp; matcha hideaway located on castle st, ashok nagar in bengaluru, dedicated to good beverages and better afternoons. we’re doing some interesting things with tea &amp; matcha. whisking with intention, brewing teas with character, coffee made well and seriously playful flavours. some familiar, some unexpected (in the best way), and a few you’ll wish you’d tried sooner</p>
+        <p>we’re an independent new age specialty tea &amp; matcha hideaway located on castle st, ashok nagar, dedicated to good beverages and better afternoons. we’re doing some interesting things with tea &amp; matcha. whisking with intention, brewing teas with character, coffee made well and seriously playful flavours. some familiar, some unexpected (in the best way), and a few you’ll wish you’d tried sooner</p>
         <a className="story-scroll-link" href="#about-beat-pause">SCROLL TO MEET US <span aria-hidden="true">↓</span></a>
       </div>
       <figure className="about-mascot-card">
@@ -936,7 +977,7 @@ const aboutStoryBeats = [
     id: 'about-beat-origin',
     number: '02',
     title: 'CUSTOM YET MADE FOR EVERYBODY',
-    body: 'pick your sweetener and sweetness level — zero, low, medium or high. explore our vegan oat milk and dairy-free cloud foam options',
+    body: 'pick your sweetener and sweetness level — zero, low, medium or high. explore our vegan oat milk and dairy-free cloud foam options. there’s something for everybody',
     imageSrc: drinkImages.aboutChapter2,
     alt: 'Guests choosing drinks at the café counter',
   },
@@ -945,15 +986,15 @@ const aboutStoryBeats = [
     number: '03',
     title: 'CUSTOMER FIRST',
     body: 'how we look after you matters as much as what we pour. if you’re new to matcha or torn between two drinks, we’ll ask what you like and help you find your cup. whether you’re popping in or staying a while, we want you to feel at home here',
-    image: drinkImages.interior4,
-    alt: 'A guest enjoying a quiet moment in the café',
+    imageSrc: drinkImages.replacementCustomer,
+    alt: 'A customer enjoying a drink from Drink Maicha',
   },
   {
     id: 'about-beat-your-cup',
     number: '04',
     title: 'THOUGHTFULLY SOURCED, PROPERLY WHISKED',
-    body: 'we whisk every cup fresh, paying attention to texture, balance and the little details that make a good cup',
-    image: drinkImages.workshop2,
+    body: 'we whisk every cup fresh, paying attention to texture, balance and the little details that make a great cup.',
+    imageSrc: drinkImages.replacementWhisked,
     alt: 'A matcha drink being carefully prepared during a workshop',
   },
 ]
@@ -963,22 +1004,57 @@ function MascotStory() {
   const [activeStory, setActiveStory] = useState(aboutStoryBeats[0].id)
 
   useEffect(() => {
-    if (!storyRef.current || !('IntersectionObserver' in window)) return undefined
+    if (!storyRef.current) return undefined
 
-    const observer = new IntersectionObserver((entries) => {
-      const visibleBeat = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0]
-      if (visibleBeat) setActiveStory(visibleBeat.target.id)
-    }, { rootMargin: '-34% 0px -38% 0px', threshold: [0, 0.25, 0.5, 0.75] })
+    let frameId = 0
+    const updateActiveStory = () => {
+      frameId = 0
+      const activationLine = window.innerHeight * 0.42
+      const beats = Array.from(storyRef.current.querySelectorAll('.mascot-story-beat'))
+        .map((beat) => ({ beat, rect: beat.getBoundingClientRect() }))
+      if (!beats.length) return
 
-    storyRef.current.querySelectorAll('.mascot-story-beat').forEach((beat) => observer.observe(beat))
-    return () => observer.disconnect()
+      const activeBeat = beats.find(({ rect }) => rect.top <= activationLine && rect.bottom > activationLine)
+        ?? beats.reduce((nearest, current) => {
+          const distanceToLine = Math.min(
+            Math.abs(current.rect.top - activationLine),
+            Math.abs(current.rect.bottom - activationLine),
+          )
+          const nearestDistance = Math.min(
+            Math.abs(nearest.rect.top - activationLine),
+            Math.abs(nearest.rect.bottom - activationLine),
+          )
+          return distanceToLine < nearestDistance ? current : nearest
+        }, beats[0])
+
+      if (activeBeat) {
+        setActiveStory((current) => current === activeBeat.beat.id ? current : activeBeat.beat.id)
+      }
+    }
+    const scheduleUpdate = () => {
+      if (!frameId) frameId = window.requestAnimationFrame(updateActiveStory)
+    }
+
+    updateActiveStory()
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate)
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+      if (frameId) window.cancelAnimationFrame(frameId)
+    }
   }, [])
+
+  const activeIndex = Math.max(0, aboutStoryBeats.findIndex((beat) => beat.id === activeStory))
+  const activeBeat = aboutStoryBeats[activeIndex]
 
   return (
     <section className="mascot-story" id="about-story" ref={storyRef} aria-label="The Drink Maicha story">
       <div className="mascot-story-rail">
+        <p className="mascot-story-current" aria-live="polite">
+          <span>CHAPTER {activeBeat.number}</span>
+          {activeBeat.title}
+        </p>
         <nav className="mascot-story-nav" aria-label="About story chapters">
           {aboutStoryBeats.map((beat) => (
             <a href={`#${beat.id}`} key={beat.id} aria-current={activeStory === beat.id ? 'step' : undefined}>
@@ -986,6 +1062,18 @@ function MascotStory() {
             </a>
           ))}
         </nav>
+        <div
+          className="mascot-story-progress"
+          role="progressbar"
+          aria-label="About story progress"
+          aria-valuemin={1}
+          aria-valuemax={aboutStoryBeats.length}
+          aria-valuenow={activeIndex + 1}
+          aria-valuetext={`Chapter ${activeIndex + 1} of ${aboutStoryBeats.length}: ${activeBeat.title}`}
+          style={{ '--story-progress': `${((activeIndex + 1) / aboutStoryBeats.length) * 100}%` }}
+        >
+          <span />
+        </div>
       </div>
       <div className="mascot-story-chapters">
         {aboutStoryBeats.map((beat) => (
@@ -1017,7 +1105,7 @@ function OriginSection() {
       <h2 className="origin-title reveal">OUR TEA, BY ORIGIN</h2>
       <div className="origin-layout">
         <div className="origin-copy reveal">
-          <p><strong>Matcha</strong><br />our matcha is sourced from uji, kyoto and we blend yabukita for depth, saemidori for sweetness and okumidori for vivid colour and umami. the result is smooth, full-bodied, with a lingering sweetness</p>
+          <p><strong>Matcha</strong><br />our matcha is sourced from uji, kyoto. we blend yabukita for depth, saemidori for sweetness and okumidori for vivid colour and umami. the result is incredibly smooth, full-bodied, with a lingering sweetness</p>
           <p><strong>Tea</strong><br />we source our tea from india and neighbouring china. our whole-leaf assam earl grey is made with 100% natural bergamot oil, jasmine green tea from zhejiang, anhui and yunnan provinces in china and oolong tea from a historic darjeeling estate in the himalayan foothills</p>
         </div>
         <figure className="origin-photo origin-photo-main reveal" data-parallax>
@@ -1051,36 +1139,37 @@ function SpaceSection() {
 }
 
 function WorkshopExperiencesSection() {
-  const whatsappUrl =
-    "https://wa.me/918884156365?text=Hi%20Drink%20Maicha!%20I%20am%20interested%20in%20your%20workshops.%20Please%20share%20the%20booking%20details.";
+  const whatsappMessage =
+    "hey —\ndrink maicha\nI am interested in enquiring about your workshops, could you please share more detail?\nthanks,\n[your name here]";
+  const whatsappUrl = `https://wa.me/918884156365?text=${encodeURIComponent(whatsappMessage)}`;
 
   const workshops = [
     {
       number: "01",
-      name: "THE MATCHA DISCOVERY BAR",
+      name: "THE DISCOVERY BAR",
       duration: "10 MINUTES",
       image: drinkImages.workshopDiscovery,
       alt: "Guests exploring matcha and making their own drinks",
       description:
-        "a welcoming introduction to matcha. discover the whisking ritual, see it prepared fresh and enjoy a drink"
+        "a welcoming introduction to matcha & tea. discover the whisking or brewing ritual, see it prepared fresh and enjoy a drink"
     },
     {
       number: "02",
-      name: "THE MATCHA LAB",
+      name: "THE LAB",
       duration: "45 MINUTES",
       image: drinkImages.workshopLab,
       alt: "A hand whisking matcha in a bowl during the Matcha Lab",
       description:
-        "get hands-on with matcha preparation, explore flavour combinations and learn how to make your own cup"
+        "get hands-on with tea & matcha preparation, explore flavour combinations and learn how to make your own cup"
     },
     {
       number: "03",
-      name: "THE MATCHA MASTERCLASS",
+      name: "ALL IN GOOD TASTE / MASTERCLASS",
       duration: "60–90 MINUTES",
       image: drinkImages.workshopMasterclass,
       alt: "Participants learning to whisk matcha together",
       description:
-        "explore matcha origins, grades, tasting and preparation techniques in a deeper guided experience"
+        "explore tea & matcha origins, grades, tasting and preparation techniques in a deeper guided experience."
     }
   ];
 
@@ -1110,6 +1199,7 @@ function WorkshopExperiencesSection() {
           </article>
         ))}
       </div>
+      <p className="workshop-accommodation-note">whether you’re a beginner, a matcha enthusiast or experienced tea drinker — our workshops can be customised to accommodate all participants.</p>
 
       <div className="workshop-experiences-cta">
         <p>have a date in mind? let's plan your matcha moment</p>
@@ -1125,10 +1215,8 @@ function CollaborationSection() {
   return (
     <section className="collaborate" id="collaborate" aria-labelledby="collab-title">
       <div className="collab-heading reveal">
-        <p className="kicker">BRAND COLLABS / BENGALURU</p>
-        <h2 id="collab-title">DO<br /><em>MORE</em></h2>
+        <h2 id="collab-title">BRAND<br /><em>COLLABORATIONS</em></h2>
         <p className="collab-heading-note">good ideas taste better together</p>
-        <img className="collab-wordmark" src={drinkImages.logo} alt="Drink Maicha" />
       </div>
       <div className="collab-list">
         <article className="collab-item reveal">
@@ -1144,18 +1232,21 @@ function CollaborationSection() {
       </div>
       <div className="collab-visual">
         <figure className="collab-live-photo reveal">
-          <ResponsiveImage image={drinkImages.collab} alt="Fresh matcha being poured at a live bar" sizes="(max-width: 760px) 40vw, (max-width: 1100px) 28vw, 25vw" />
+          <img src={drinkImages.replacementLiveMatcha} alt="Fresh matcha being poured at a live bar" loading="lazy" decoding="async" />
           <figcaption>LIVE MATCHA / ON THE POUR</figcaption>
         </figure>
         <figure className="collab-drink-shot collab-drink-matcha reveal">
-          <img src={drinkImages.collabMatcha} alt="A layered matcha drink concept for a brand collaboration" loading="lazy" decoding="async" />
+          <img src={drinkImages.replacementMatcha} alt="A matcha drink concept for a brand collaboration" loading="lazy" decoding="async" />
           <figcaption>MATCHA / YOUR WAY</figcaption>
         </figure>
         <figure className="collab-drink-shot collab-drink-jasmine reveal">
           <img src={drinkImages.collabJasmineLimeade} alt="A jasmine limeade flavour concept for a brand collaboration" loading="lazy" decoding="async" />
-          <figcaption>JASMINE LIMEAID</figcaption>
+          <figcaption>JASMINE LIMEADE</figcaption>
+          <p className="collab-jasmine-copy">your brand’s flavour x our tea expertise</p>
         </figure>
-        <span className="collab-stamp" aria-hidden="true">YOUR IDEA <b>×</b> OUR WHISK</span>
+        <figure className="collab-stamp" aria-label="Your idea x our whisk">
+          <img src={drinkImages.replacementIdea} alt="Your idea x our whisk" loading="lazy" decoding="async" />
+        </figure>
       </div>
     </section>
   )
@@ -1182,7 +1273,7 @@ function WorkshopFeature() {
       </div>
       <figure className="experience-workshop-photo">
         <ResponsiveImage image={drinkImages.workshopEvent} alt="Guests taking part in a creative workshop around a table" sizes="(max-width: 760px) 92vw, 46vw" />
-        <figcaption>workshops / castle street, bengaluru</figcaption>
+        <figcaption>workshops / castle street</figcaption>
       </figure>
     </section>
   )
@@ -1244,13 +1335,12 @@ function SiteFooter() {
   return (
     <footer className="footer" id="find">
       <div className="footer-top">
-        <span className="footer-brand">DM / BENGALURU</span>
         <a href="mailto:emailmaicha@gmail.com">NEED A RECOMMENDATION?<br /><strong>EMAIL US</strong></a>
         <a href="https://www.instagram.com/drink.maicha/" target="_blank" rel="noreferrer">A GLIMPSE BEFORE YOU GO<br /><strong>@drink.maicha</strong></a>
       </div>
       <div className="footer-main">
         <div className="footer-invite">
-          <p className="footer-kicker">CASTLE STREET / BENGALURU</p>
+          <p className="footer-kicker">CASTLE STREET</p>
           <h2 className="footer-title reveal">TAKE A<br /><em>DETOUR</em></h2>
           <p className="footer-copy reveal">the best things are rarely on the straight path. find our little corner, order something unexpected, and let the afternoon take it from there</p>
           <a className="footer-map-link" href="https://maps.app.goo.gl/TWHgutWCLyoWziK47?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Get directions to drink maicha in Google Maps">
@@ -1265,8 +1355,8 @@ function SiteFooter() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>NO PLAN NEEDED / JUST SHOW UP</span>
-        <span>CASTLE STREET, BENGALURU</span>
+        <span>NO PLAN NEEDED / JUST SHOW UP &amp; COME SAY HI</span>
+        <span>CASTLE STREET</span>
       </div>
     </footer>
   )
