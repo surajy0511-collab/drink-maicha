@@ -679,16 +679,16 @@ function GalleryPage() {
   const moments = [
     { image: drinkImages.cafeWindow, alt: 'The drink maicha café entrance', caption: 'A little place on Castle Street' },
     { image: drinkImages.interior1, alt: 'The entrance and seating at the café', caption: 'Come as you are' },
-    { image: drinkImages.interior2, alt: 'The café counter and seating area', caption: 'Room for one more cup' },
-    { image: drinkImages.interior3, alt: 'A warm café seating nook', caption: 'Find your corner' },
-    { image: drinkImages.interior4, alt: 'Guests spending time in the café', caption: 'Good company, no rush' },
-    { image: drinkImages.interior5, alt: 'The drink maicha café interior', caption: 'Stay for a second cup' },
-    { image: drinkImages.interior6, alt: 'A quiet café table', caption: 'A pause between plans' },
-    { image: drinkImages.interior7, alt: 'The café counter', caption: 'Made fresh, made for you' },
-    { image: drinkImages.interior8, alt: 'A sunlit café interior', caption: 'Long afternoons, little rituals' },
-    { image: drinkImages.workshop2, alt: 'A matcha workshop at the café', caption: 'The whisking ritual' },
-    { image: drinkImages.workshopEvent, alt: 'Guests sharing a café workshop', caption: 'Made together' },
-    { image: drinkImages.workshop3, alt: 'A hands-on matcha workshop', caption: 'A table full of ideas' },
+    { image: drinkImages.interior2, alt: 'Guests spending time in a café seating area', caption: 'Your new place to disappear without going far' },
+    { image: drinkImages.interior3, alt: 'The café counter and seating area', caption: 'Explore our lineup of beverages and find your new favourite go-to!' },
+    { image: drinkImages.interior4, alt: 'A warm café seating nook', caption: 'Come say hi on Castle Street, drop in for whisked-to-order matcha, jasmine milk tea with a cloud foam or a cold brew' },
+    { image: drinkImages.interior5, alt: 'Guests spending time in the café', caption: 'Good company, no rush' },
+    { image: drinkImages.interior6, alt: 'A quiet café corner', caption: null },
+    { image: drinkImages.interior7, alt: 'A guest working at a café table with drinks', caption: 'A cozy corner for your team or maybe the perfect space for your next community event, come find out' },
+    { image: drinkImages.interior8, alt: 'A guest seated at a café table', caption: 'Find your corner for solo dates and a creative breakthrough over a second cup' },
+    { image: drinkImages.workshop2, alt: 'A matcha drink being prepared at the café', caption: 'Every matcha at our Castle Street location is whisked to order, come explore the daily ritual' },
+    { image: drinkImages.workshopEvent, alt: 'Guests sharing a creative café workshop', caption: 'Made together' },
+    { image: drinkImages.workshop3, alt: 'Guests sharing a creative café workshop', caption: 'Come for the sips, and end up staying a while with good company' },
   ]
 
   return (
@@ -702,7 +702,7 @@ function GalleryPage() {
         {moments.map((moment, index) => (
           <figure className={`gallery-item gallery-item-${index + 1} reveal`} key={moment.image}>
             <ResponsiveImage image={moment.image} alt={moment.alt} sizes="(max-width: 600px) 48vw, (max-width: 1100px) 44vw, 29vw" />
-            <figcaption><span>0{index + 1} /</span>{moment.caption}</figcaption>
+            {moment.caption && <figcaption>{moment.caption}</figcaption>}
           </figure>
         ))}
       </section>
