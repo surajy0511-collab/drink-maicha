@@ -20,8 +20,8 @@ const drinkImages = {
   coffee: 'page-03-04',
   logo: assetUrl('drink-maicha-logo.svg'),
   heroMascot: assetUrl('hero-mascot.png'),
-  aboutChapter1: assetUrl('about-chapter-01.jpeg'),
-  aboutChapter2: assetUrl('about-chapter-02.png'),
+  aboutChapter1: 'about-chapter-01',
+  aboutChapter2: 'about-chapter-02',
   mascot: 'mascot',
   cafeWindow: 'page-02-01',
   interior1: 'page-04-01',
@@ -40,16 +40,15 @@ const drinkImages = {
   workshop3: 'page-07-04',
   workshopEvent: 'page-07-03',
   collab: 'page-07-02',
-  workshopDiscovery: assetUrl('workshop-discovery.jpg'),
-  workshopLab: assetUrl('workshop-lab.jpg'),
-  workshopMasterclass: assetUrl('workshop-masterclass.jpg'),
-  collabMatcha: assetUrl('collab-matcha.jpg'),
-  collabJasmineLimeade: assetUrl('collab-jasmine-limeade.jpg'),
-  replacementMatcha: assetUrl('replacement-matcha-your-way.png'),
-  replacementLiveMatcha: assetUrl('replacement-live-matcha.png'),
-  replacementIdea: assetUrl('replacement-your-idea.png'),
-  replacementCustomer: assetUrl('replacement-customer-first.png'),
-  replacementWhisked: assetUrl('replacement-whisked.png'),
+  workshopDiscovery: 'workshop-discovery',
+  workshopLab: 'workshop-lab',
+  workshopMasterclass: 'workshop-masterclass',
+  collabJasmineLimeade: 'collab-jasmine-limeade',
+  replacementMatcha: 'replacement-matcha-your-way',
+  replacementLiveMatcha: 'replacement-live-matcha',
+  replacementIdea: 'replacement-your-idea',
+  replacementCustomer: 'replacement-customer-first',
+  replacementWhisked: 'replacement-whisked',
 }
 
 const imageDimensions = {
@@ -73,6 +72,17 @@ const imageDimensions = {
   'page-07-05': [1286, 1714],
   'tea-field': [1280, 1707],
   mascot: [768, 768],
+  'about-chapter-01': [768, 1024],
+  'about-chapter-02': [768, 1024],
+  'workshop-discovery': [768, 1024],
+  'workshop-lab': [851, 768],
+  'workshop-masterclass': [768, 768],
+  'collab-jasmine-limeade': [768, 1024],
+  'replacement-customer-first': [1080, 1350],
+  'replacement-live-matcha': [973, 1616],
+  'replacement-matcha-your-way': [686, 857],
+  'replacement-whisked': [1111, 1416],
+  'replacement-your-idea': [1080, 1350],
 }
 const imageWidths = [320, 480, 640, 800, 960, 1280]
 
@@ -701,7 +711,13 @@ function GalleryPage() {
       <section className="gallery-grid" aria-label="Drink Maicha café and experiences gallery">
         {moments.map((moment, index) => (
           <figure className={`gallery-item gallery-item-${index + 1} reveal`} key={moment.image}>
-            <ResponsiveImage image={moment.image} alt={moment.alt} sizes="(max-width: 600px) 48vw, (max-width: 1100px) 44vw, 29vw" />
+            <ResponsiveImage
+              image={moment.image}
+              alt={moment.alt}
+              sizes="(max-width: 600px) 48vw, (max-width: 1100px) 44vw, 29vw"
+              loading={index < 3 ? 'eager' : 'lazy'}
+              fetchPriority={index === 0 ? 'high' : undefined}
+            />
             {moment.caption && <figcaption>{moment.caption}</figcaption>}
           </figure>
         ))}
@@ -744,7 +760,7 @@ function PourSection() {
       </div>
       <article className="pour-item matcha reveal">
         <div className="pour-item-visual">
-          <ResponsiveImage image={drinkImages.matcha} alt="Iced matcha drink" sizes="(max-width: 600px) 92vw, (max-width: 1100px) 42vw, 32vw" />
+          <ResponsiveImage image={drinkImages.matcha} alt="Iced matcha drink" sizes="(max-width: 600px) 92vw, (max-width: 1100px) 42vw, 32vw" loading="eager" fetchPriority="low" />
         </div>
         <div>
           <p className="pour-number">01 /</p>
@@ -1080,7 +1096,7 @@ function MascotStory() {
           <article className="mascot-story-beat reveal" id={beat.id} key={beat.id}>
             <figure>
               {beat.imageSrc ? (
-                <img src={beat.imageSrc} alt={beat.alt} loading="lazy" decoding="async" />
+                <ResponsiveImage image={beat.imageSrc} alt={beat.alt} sizes="(max-width: 760px) 78vw, (max-width: 1100px) 38vw, 32vw" />
               ) : (
                 <ResponsiveImage image={beat.image} alt={beat.alt} sizes="(max-width: 760px) 78vw, (max-width: 1100px) 38vw, 32vw" />
               )}
@@ -1121,14 +1137,16 @@ function OriginSection() {
   )
 }
 
-function SpaceSection() {
+function SpaceSection({ prioritizeImages = false }) {
+  const imageLoading = prioritizeImages ? 'eager' : 'lazy'
+
   return (
     <section className="space" id="space">
       <div className="space-collage">
-        <figure className="space-a reveal"><ResponsiveImage image={drinkImages.interior1} alt="The café seating area" sizes="(max-width: 1100px) 34vw, 19vw" /></figure>
-        <figure className="space-b reveal"><ResponsiveImage image={drinkImages.interior2} alt="The café counter" sizes="(max-width: 1100px) 40vw, 22vw" /></figure>
-        <figure className="space-c reveal"><ResponsiveImage image={drinkImages.interior4} alt="A quiet café corner" sizes="(max-width: 1100px) 36vw, 24vw" /></figure>
-        <figure className="space-d reveal"><ResponsiveImage image={drinkImages.interior8} alt="The café interior" sizes="(max-width: 1100px) 36vw, 24vw" /></figure>
+        <figure className="space-a reveal"><ResponsiveImage image={drinkImages.interior1} alt="The café seating area" sizes="(max-width: 1100px) 34vw, 19vw" loading={imageLoading} fetchPriority={prioritizeImages ? 'low' : undefined} /></figure>
+        <figure className="space-b reveal"><ResponsiveImage image={drinkImages.interior2} alt="The café counter" sizes="(max-width: 1100px) 40vw, 22vw" loading={imageLoading} fetchPriority={prioritizeImages ? 'low' : undefined} /></figure>
+        <figure className="space-c reveal"><ResponsiveImage image={drinkImages.interior4} alt="A quiet café corner" sizes="(max-width: 1100px) 36vw, 24vw" loading={imageLoading} fetchPriority={prioritizeImages ? 'low' : undefined} /></figure>
+        <figure className="space-d reveal"><ResponsiveImage image={drinkImages.interior8} alt="The café interior" sizes="(max-width: 1100px) 36vw, 24vw" loading={imageLoading} fetchPriority={prioritizeImages ? 'low' : undefined} /></figure>
       </div>
       <div className="space-copy reveal">
         <h2>THE SPACE</h2>
@@ -1185,7 +1203,7 @@ function WorkshopExperiencesSection() {
         {workshops.map((workshop) => (
           <article className="workshop-experience-card" key={workshop.number}>
             <div className="workshop-experience-image">
-              <img src={workshop.image} alt={workshop.alt} className={`workshop-card-image workshop-card-image-${workshop.number}`} loading="lazy" decoding="async" />
+              <ResponsiveImage image={workshop.image} alt={workshop.alt} className={`workshop-card-image workshop-card-image-${workshop.number}`} sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 29vw" />
               <span>{workshop.number} / 03</span>
             </div>
 
@@ -1232,20 +1250,20 @@ function CollaborationSection() {
       </div>
       <div className="collab-visual">
         <figure className="collab-live-photo reveal">
-          <img src={drinkImages.replacementLiveMatcha} alt="Fresh matcha being poured at a live bar" loading="lazy" decoding="async" />
+          <ResponsiveImage image={drinkImages.replacementLiveMatcha} alt="Fresh matcha being poured at a live bar" sizes="(max-width: 600px) 35vw, (max-width: 1100px) 34vw, 20vw" />
           <figcaption>LIVE MATCHA / ON THE POUR</figcaption>
         </figure>
         <figure className="collab-drink-shot collab-drink-matcha reveal">
-          <img src={drinkImages.replacementMatcha} alt="A matcha drink concept for a brand collaboration" loading="lazy" decoding="async" />
+          <ResponsiveImage image={drinkImages.replacementMatcha} alt="A matcha drink concept for a brand collaboration" sizes="(max-width: 600px) 28vw, (max-width: 1100px) 18vw, 15vw" />
           <figcaption>MATCHA / YOUR WAY</figcaption>
         </figure>
         <figure className="collab-drink-shot collab-drink-jasmine reveal">
-          <img src={drinkImages.collabJasmineLimeade} alt="A jasmine limeade flavour concept for a brand collaboration" loading="lazy" decoding="async" />
+          <ResponsiveImage image={drinkImages.collabJasmineLimeade} alt="A jasmine limeade flavour concept for a brand collaboration" sizes="(max-width: 600px) 28vw, (max-width: 1100px) 18vw, 15vw" />
           <figcaption>JASMINE LIMEADE</figcaption>
           <p className="collab-jasmine-copy">your brand’s flavour x our tea expertise</p>
         </figure>
         <figure className="collab-stamp" aria-label="Your idea x our whisk">
-          <img src={drinkImages.replacementIdea} alt="Your idea x our whisk" loading="lazy" decoding="async" />
+          <ResponsiveImage image={drinkImages.replacementIdea} alt="Your idea x our whisk" sizes="92px" />
         </figure>
       </div>
     </section>
@@ -1388,7 +1406,7 @@ function ExperiencesPage() {
   return (
     <>
       <ExperienceIntro />
-      <SpaceSection />
+      <SpaceSection prioritizeImages />
       <WorkshopFeature />
       <WorkshopExperiencesSection />
       <CollaborationSection />
@@ -1433,7 +1451,7 @@ function App() {
 
       if (root.current.querySelector('.hero-logo')) {
         gsap.from('.hero-logo', { y: 24, scale: 0.96, opacity: 0, duration: desktop ? 1 : 0.75, ease: 'power2.out' })
-        gsap.from('.hero-title .word', { y: desktop ? 64 : 32, opacity: 0, stagger: 0.08, duration: desktop ? 0.9 : 0.65, delay: 0.2, ease: 'power2.out' })
+        gsap.from('.hero-title .word', { y: desktop ? 64 : 32, opacity: 0, stagger: 0.03, duration: desktop ? 0.9 : 0.65, delay: 0.2, ease: 'power2.out' })
         gsap.from('.hero-cup', { y: desktop ? 100 : 40, rotate: desktop ? 6 : 2, opacity: 0, duration: desktop ? 1.1 : 0.75, delay: 0.25, ease: 'power2.out' })
       }
 
