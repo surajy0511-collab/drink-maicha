@@ -2812,7 +2812,18 @@ body p,
 .workshop-experiences-cta p,
 .collaborate .collab-item-label,
 .collab-heading-note,
-.enquiry-copy .kicker {
+.enquiry-copy .kicker,
+.workshop-experience-duration,
+.workshop-accommodation-note,
+.quiz-footnote,
+.pour-item.matcha h3,
+.pour-item.tea h3,
+.pour-item.coffee h3 {
+  font-family:'Varela Round',sans-serif;
+}
+
+.mix-status,
+.mix-addon-hint {
   font-family:'Varela Round',sans-serif;
 }
 
