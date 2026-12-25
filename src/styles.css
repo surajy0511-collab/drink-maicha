@@ -2985,3 +2985,11 @@ text-transform:uppercase;
     bottom:3vh;
   }
 }
+
+.hero-title {
+  transform:translateY(calc(-50% + .06em));
+}
+
+.hero-title .word:last-child {
+  padding-bottom:.12em;
+}
