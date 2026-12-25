@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('.', import.meta.url))
 
 export default defineConfig({
-  base: '/drink-maicha/',
+  base: '/',
   build: {
     rollupOptions: {
       input: {
