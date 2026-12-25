@@ -112,14 +112,16 @@ const imageWidths = [320, 480, 640, 800, 960, 1280]
 
 function ResponsiveImage({ image, alt, sizes = '100vw', loading = 'lazy', fetchPriority, ...props }) {
   const [width, height] = imageDimensions[image]
-  const widths = [...imageWidths.filter((candidate) => candidate < width), width]
+  const maxSourceWidth = Math.min(width, 1280)
+  const widths = [...imageWidths.filter((candidate) => candidate < maxSourceWidth), maxSourceWidth]
+  const fallbackWidth = widths[widths.length - 1]
   const srcSet = widths
     .map((candidate) => `${assetUrl(`${image}-${candidate}.webp`)} ${candidate}w`)
     .join(', ')
 
   return (
     <img
-      src={assetUrl(`${image}-${width}.webp`)}
+      src={assetUrl(`${image}-${fallbackWidth}.webp`)}
       srcSet={srcSet}
       sizes={sizes}
       width={width}
