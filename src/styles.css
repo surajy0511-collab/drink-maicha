@@ -2993,6 +2993,6 @@ text-transform:uppercase;
 /* Desktop only: move heading 6px upwards */
 @media (min-width: 1024px) {
   .hero-title {
-    transform: translateY(calc(-50% + .06em - 16px));
+    transform: translateY(calc(-50% + .06em - 20px));
   }
 }
