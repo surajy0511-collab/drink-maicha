@@ -2987,8 +2987,10 @@ text-transform:uppercase;
 }
 
 .hero-title {
-  transform:translateY(calc(-50% + .06em));
+  transform: translateY(calc(-50% + .06em));
 }
+
+/* Desktop only: move heading 6px upwards */
 @media (min-width: 1024px) {
   .hero-title {
     transform: translateY(calc(-50% + .06em - 6px));

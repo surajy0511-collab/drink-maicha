@@ -112,16 +112,14 @@ const imageWidths = [320, 480, 640, 800, 960, 1280]
 
 function ResponsiveImage({ image, alt, sizes = '100vw', loading = 'lazy', fetchPriority, ...props }) {
   const [width, height] = imageDimensions[image]
-  const maxSourceWidth = Math.min(width, 1280)
-  const widths = [...imageWidths.filter((candidate) => candidate < maxSourceWidth), maxSourceWidth]
-  const fallbackWidth = widths[widths.length - 1]
+  const widths = [...imageWidths.filter((candidate) => candidate < width), width]
   const srcSet = widths
     .map((candidate) => `${assetUrl(`${image}-${candidate}.webp`)} ${candidate}w`)
     .join(', ')
 
   return (
     <img
-      src={assetUrl(`${image}-${fallbackWidth}.webp`)}
+      src={assetUrl(`${image}-${width}.webp`)}
       srcSet={srcSet}
       sizes={sizes}
       width={width}
@@ -1284,7 +1282,8 @@ function CollaborationSection() {
         </figure>
         <figure className="collab-drink-shot collab-drink-jasmine reveal">
           <ResponsiveImage image={drinkImages.collabJasmineLimeade} alt="A jasmine limeade flavour concept for a brand collaboration" sizes="(max-width: 600px) 28vw, (max-width: 1100px) 18vw, 15vw" />
-          <figcaption>TEA BASED BEVERAGES</figcaption>
+          <figcaption>JASMINE LIMEADE</figcaption>
+          <p className="collab-jasmine-copy">tea based beverages</p>
         </figure>
         <figure className="collab-stamp" aria-label="Your idea x our whisk">
           <ResponsiveImage image={drinkImages.replacementIdea} alt="Your idea x our whisk" sizes="92px" />
@@ -1475,6 +1474,7 @@ function App() {
 
       if (root.current.querySelector('.hero-logo')) {
         gsap.from('.hero-logo', { y: 24, scale: 0.96, opacity: 0, duration: desktop ? 1 : 0.75, ease: 'power2.out' })
+        gsap.from('.hero-title .word', { y: desktop ? 64 : 32, opacity: 0, stagger: 0.03, duration: desktop ? 0.9 : 0.65, delay: 0.2, ease: 'power2.out' })
         gsap.from('.hero-cup', { y: desktop ? 100 : 40, rotate: desktop ? 6 : 2, opacity: 0, duration: desktop ? 1.1 : 0.75, delay: 0.25, ease: 'power2.out' })
       }
 
