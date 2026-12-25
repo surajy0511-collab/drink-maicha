@@ -18,6 +18,18 @@ const drinkImages = {
   matcha: 'page-03-02',
   tea: 'page-03-03',
   coffee: 'page-03-04',
+  gallery647: 'gallery-647',
+  gallery792: 'gallery-792',
+  gallery7d4: 'gallery-7d4',
+  gallery8cd: 'gallery-8cd',
+  gallery9b77: 'gallery-9b77',
+  galleryCozy: 'gallery-cozy',
+  galleryD6: 'gallery-d6',
+  galleryD8: 'gallery-d8',
+  galleryImg6714: 'gallery-img6714',
+  galleryImg7394: 'gallery-img7394',
+  galleryImg7439: 'gallery-img7439',
+  galleryJoked: 'gallery-joked',
   logo: assetUrl('drink-maicha-logo.svg'),
   heroMascot: assetUrl('hero-mascot.png'),
   aboutChapter1: 'about-chapter-01',
@@ -52,6 +64,18 @@ const drinkImages = {
 }
 
 const imageDimensions = {
+  'gallery-647': [1086, 1448],
+  'gallery-792': [1086, 1448],
+  'gallery-7d4': [950, 1655],
+  'gallery-8cd': [1086, 1448],
+  'gallery-9b77': [1448, 1086],
+  'gallery-cozy': [1086, 1448],
+  'gallery-d6': [1122, 1402],
+  'gallery-d8': [1086, 1448],
+  'gallery-img6714': [4284, 5712],
+  'gallery-img7394': [4284, 5712],
+  'gallery-img7439': [4284, 5712],
+  'gallery-joked': [1086, 1448],
   'page-02-01': [1286, 1714],
   'page-03-02': [849, 909],
   'page-03-03': [589, 668],
@@ -82,7 +106,7 @@ const imageDimensions = {
   'replacement-live-matcha': [973, 1616],
   'replacement-matcha-your-way': [686, 857],
   'replacement-whisked': [1111, 1416],
-  'replacement-your-idea': [1080, 1350],
+  'replacement-your-idea': [1080, 1080],
 }
 const imageWidths = [320, 480, 640, 800, 960, 1280]
 
@@ -262,7 +286,7 @@ function Navigation({ page }) {
     { page: 'home', label: 'Home', href: siteUrls.home },
     { page: 'about', label: 'About Us', href: siteUrls.about },
     { page: 'gallery', label: 'Gallery', href: siteUrls.gallery },
-    { page: 'game', label: 'Whisk Up Your Own', href: siteUrls.game },
+    { page: 'game', label: 'Try Whisking Your Matcha Here!', href: siteUrls.game },
     { page: 'recommendation', label: 'Find Your Pour', href: siteUrls.recommendation },
     { page: 'experiences', label: 'Workshops & Experiences', href: siteUrls.experiences },
   ]
@@ -405,7 +429,7 @@ function MatchaMixer() {
     <section className="matcha-game" id="mix" aria-labelledby="matcha-game-title">
       <div className="matcha-game-copy">
         <p className="mix-kicker">A LITTLE PLAY BEFORE YOUR POUR</p>
-        <h2 className="matcha-game-title" id="matcha-game-title">WHISK UP<br /><em>your own</em></h2>
+        <h2 className="matcha-game-title" id="matcha-game-title">TRY WHISKING<br /><em>your matcha here!</em></h2>
         <p className="mix-intro">sift, add 80°C water, whisk it smooth, then pour into a cup made to your size and taste</p>
 
         <div className="mix-controls">
@@ -687,18 +711,18 @@ function MatchaRecommendationPage() {
 
 function GalleryPage() {
   const moments = [
-    { image: drinkImages.cafeWindow, alt: 'The drink maicha café entrance', caption: 'A little place on Castle Street' },
-    { image: drinkImages.interior1, alt: 'The entrance and seating at the café', caption: 'Come as you are' },
-    { image: drinkImages.interior2, alt: 'Guests spending time in a café seating area', caption: 'Your new place to disappear without going far' },
-    { image: drinkImages.interior3, alt: 'The café counter and seating area', caption: 'Explore our lineup of beverages and find your new favourite go-to!' },
-    { image: drinkImages.interior4, alt: 'A warm café seating nook', caption: 'Come say hi on Castle Street, drop in for whisked-to-order matcha, jasmine milk tea with a cloud foam or a cold brew' },
-    { image: drinkImages.interior5, alt: 'Guests spending time in the café', caption: 'Good company, no rush' },
-    { image: drinkImages.interior6, alt: 'A quiet café corner', caption: null },
-    { image: drinkImages.interior7, alt: 'A guest working at a café table with drinks', caption: 'A cozy corner for your team or maybe the perfect space for your next community event, come find out' },
-    { image: drinkImages.interior8, alt: 'A guest seated at a café table', caption: 'Find your corner for solo dates and a creative breakthrough over a second cup' },
-    { image: drinkImages.workshop2, alt: 'A matcha drink being prepared at the café', caption: 'Every matcha at our Castle Street location is whisked to order, come explore the daily ritual' },
-    { image: drinkImages.workshopEvent, alt: 'Guests sharing a creative café workshop', caption: 'Made together' },
-    { image: drinkImages.workshop3, alt: 'Guests sharing a creative café workshop', caption: 'Come for the sips, and end up staying a while with good company' },
+    { image: drinkImages.gallery647, alt: 'Guests spending time beside the drink maicha entrance', caption: 'your new place to disappear without going far' },
+    { image: drinkImages.gallery7d4, alt: 'Friends sharing drinks around a café table', caption: 'come for the sips, and end up staying a while' },
+    { image: drinkImages.gallery9b77, alt: 'The drink maicha café counter and seating area', caption: 'explore our lineup of beverages and find your new favourite go-to!' },
+    { image: drinkImages.galleryCozy, alt: 'A guest finding a quiet corner at the café', caption: 'find your corner for solo dates and a creative breakthrough over a second cup' },
+    { image: drinkImages.galleryD8, alt: 'Guests at the drink maicha counter', caption: 'come say hi' },
+    { image: drinkImages.galleryD6, alt: 'A cold brew with layered foam', caption: 'cold brew with a little something on top, ours comes with a salted praline cloud foam' },
+    { image: drinkImages.gallery792, alt: 'Guests relaxing in the drink maicha café', caption: null },
+    { image: drinkImages.gallery8cd, alt: 'A cozy café corner with a laptop and drinks', caption: 'a cozy corner for your team or maybe the perfect space for your next community event, come find out' },
+    { image: drinkImages.galleryImg6714, alt: 'A quiet seating nook at the drink maicha café', caption: 'made for a pause between plans' },
+    { image: drinkImages.galleryImg7394, alt: 'Jasmine green tea with cheese foam beside a chocolate chip cookie', caption: 'the jasmine green tea with a salty sweet cheese foam and OG chocolate chip cookie' },
+    { image: drinkImages.galleryImg7439, alt: 'A drink maicha café moment', caption: null },
+    { image: drinkImages.galleryJoked, alt: 'Matcha preparation tools set out at the café', caption: 'every matcha at our Castle Street location is whisked to order, come explore the daily ritual' },
   ]
 
   return (
@@ -732,8 +756,7 @@ function HeroSection() {
       <BrushMark className="hero-brush-two" />
       <div className="hero-logo"><img src={drinkImages.logo} alt="drink maicha" /></div>
       <h1 className="hero-title">
-        <span className="word">NEW AGE</span><br />
-        <span className="word">TEA &amp;</span><br />
+        <span className="word">NEW AGE TEA &amp;</span><br />
         <span className="word">SPECIALTY BEVERAGES</span>
       </h1>
       <p className="hero-note">made for the curious,<br />the spontaneous &amp; anyone<br />craving something different</p>
@@ -1259,8 +1282,7 @@ function CollaborationSection() {
         </figure>
         <figure className="collab-drink-shot collab-drink-jasmine reveal">
           <ResponsiveImage image={drinkImages.collabJasmineLimeade} alt="A jasmine limeade flavour concept for a brand collaboration" sizes="(max-width: 600px) 28vw, (max-width: 1100px) 18vw, 15vw" />
-          <figcaption>JASMINE LIMEADE</figcaption>
-          <p className="collab-jasmine-copy">your brand’s flavour x our tea expertise</p>
+          <figcaption>TEA BASED BEVERAGES</figcaption>
         </figure>
         <figure className="collab-stamp" aria-label="Your idea x our whisk">
           <ResponsiveImage image={drinkImages.replacementIdea} alt="Your idea x our whisk" sizes="92px" />
