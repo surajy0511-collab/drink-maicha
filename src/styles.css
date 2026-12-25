@@ -2994,8 +2994,3 @@ text-transform:uppercase;
   padding-bottom:.12em;
 }
 /* Desktop only: move hero heading 8px upwards */
-@media (min-width: 1024px) {
-  .hero-title {
-    transform: translateY(calc(-50% + .06em - 8px));
-  }
-}
