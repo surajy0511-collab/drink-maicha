@@ -2989,8 +2989,8 @@ text-transform:uppercase;
 .hero-title {
   transform:translateY(calc(-50% + .06em));
 }
-
-.hero-title .word:last-child {
-  padding-bottom:.12em;
+@media (min-width: 1024px) {
+  .hero-title {
+    transform: translateY(calc(-50% + .06em - 6px));
+  }
 }
-/* Desktop only: move hero heading 8px upwards */
